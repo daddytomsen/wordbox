@@ -3,7 +3,7 @@ const { load, lists } = require('./harness');
 const units = lists();
 let fails = 0; const ok = (c, msg) => { if (!c) { fails++; console.log('  FAIL', msg) } };
 const at = (y, m, d, h = 16) => new Date(y, m - 1, d, h, 0, 0).getTime();
-const store = extra => ({ 'wordbox.units.v1': JSON.stringify(units), 'wordbox.prog.v1': JSON.stringify(Object.assign({ v: 1, econ: 2, tempo: 'fast', onboarded: true, v2: true, sound: false, speak: false, goal: 150, lvl: 1, coins: 0, news: '2.6', shopSeen: 14 }, extra || {})) });
+const store = extra => ({ 'wordbox.units.v1': JSON.stringify(units), 'wordbox.prog.v1': JSON.stringify(Object.assign({ v: 1, econ: 2, tempo: 'fast', onboarded: true, v2: true, sound: false, speak: false, goal: 150, lvl: 1, coins: 0, news: '2.6', newsUp: 'stars1', shopSeen: 14 }, extra || {})) });      // newsUp: the line about upgrades (2.10) has been said, so these tests hear only what they are about
 const app = (t, extra, more) => load(Object.assign({ clock: { t }, storage: store(extra) }, more || {}));
 const html = (A, view) => { A.S.view = view; A.S.result = null; A.render(); return A.els.app.innerHTML };
 const text = h => h.replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');

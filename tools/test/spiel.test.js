@@ -3,7 +3,7 @@ const units = lists();
 const day = (y, m, d, h = 10) => new Date(y, m - 1, d, h, 0, 0).getTime();
 const ymd = t => { const x = new Date(t); return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0') };
 let fails = 0; const ok = (c, msg) => { if (!c) { fails++; console.log('  FAIL', msg) } };
-const fresh = (clock, extra) => load({ clock, storage: { 'wordbox.units.v1': JSON.stringify(units), 'wordbox.prog.v1': JSON.stringify(Object.assign({ v: 1, econ: 2, tempo: 'fast', onboarded: true, v2: true, sound: false, speak: false, goal: 150, goalDay: '', targetsDone: 0 }, extra || {})) } });
+const fresh = (clock, extra) => load({ clock, storage: { 'wordbox.units.v1': JSON.stringify(units), 'wordbox.prog.v1': JSON.stringify(Object.assign({ v: 1, econ: 2, tempo: 'fast', onboarded: true, v2: true, sound: false, speak: false, goal: 150, goalDay: '', targetsDone: 0, newsUp: 'stars1' }, extra || {})) } });      // newsUp: the line about upgrades (2.10) has been said; the block on upgrades tests it
 // plays one round; right = function(i) → answer question i correctly?
 function play(A, ids, mode, right = () => true, n = 10, opts) {
   A.startRound(ids, mode, n, opts); const Q = A.S.quiz; if (!Q) return null;
@@ -580,7 +580,7 @@ function play(A, ids, mode, right = () => true, n = 10, opts) {
   }
   // every figure knows where the floating stands, so a page that is drawn again does not make him jump
   {
-    const clock = { t: at(16) }, A = fresh(clock, { lvl: 1 }), ft = h => parseFloat((/style="--ft:(-[\d.]+)s;--st:-[\d.]+s;--bt:-[\d.]+s"/.exec(h) || [0, 'NaN'])[1]);
+    const clock = { t: at(16) }, A = fresh(clock, { lvl: 1 }), ft = h => parseFloat((/style="--ft:(-[\d.]+)s;--st:-[\d.]+s;--bt:-[\d.]+s;--tt:-[\d.]+s;--rt:-[\d.]+s"/.exec(h) || [0, 'NaN'])[1]);      // floating, streak, blinking, twinkling, rays
     for (const id of ['', 'classic', 'ninja', 'fn-idol', 'fn-polarlicht']) { const v = ft(A.bit('happy', id)); ok(v <= 0 && v > -3.2, (id || 'Bit') + ' carries its place in the cycle: ' + v) }
     const a = ft(A.bit('happy', '')); clock.t += 1000; const b = ft(A.bit('happy', '')); ok(Math.abs((a - b) - 1) < .02 || Math.abs((a - b) + 2.2) < .02, 'one second later the place has moved on by one second: ' + a + ' → ' + b);
   }
@@ -635,9 +635,9 @@ function play(A, ids, mode, right = () => true, n = 10, opts) {
     const streak = /:root:not\(\[data-still\]\) :is\(([^)]*)\)\.shiny \.sheen\{animation:bit-sheen/.exec(block);
     ok(streak && streak[1] === floats[1] && !/\.sheen\{[^}]*animation/.test(css.slice(0, css.indexOf('@media (prefers-reduced-motion: no-preference){'))), 'the streak runs only where Bit floats, with motion allowed and the switch on: ' + (streak && streak[1]));
     const before = css.slice(0, css.indexOf('@media (prefers-reduced-motion: no-preference){')).replace(/@keyframes[^{]+\{(?:[^{}]*\{[^{}]*\})*\s*\}/g, '');
-    ok(!/animation:[^;}]*bit-(float|sheen|hop|no)/.test(before), 'none of Bit\'s moves is used outside the block for people who allow motion');
+    ok(!/animation:[^;}]*bit-(float|sheen|hop|no|blink|twinkle|rays)/.test(before), 'none of Bit\'s moves is used outside the block for people who allow motion');
     const frames = css.match(/@keyframes bit-[a-z]+\{(?:[^{}]*\{[^{}]*\})*\}/g) || [];
-    ok(frames.length === 5 && frames.every(f => !/filter|box-shadow|width|height|top|left/.test(f)), 'Bit\'s moves change place, size, turn and (for the blink) opacity only: ' + frames.length);
+    ok(frames.length === 7 && frames.every(f => !/filter|box-shadow|width|height|top|left/.test(f)), 'Bit\'s moves change place, size, turn and (blink, twinkle) opacity only: ' + frames.length);      // float, hop, no, sheen, blink, since 2.10 twinkle and rays
     const blinkRule = /:root:not\(\[data-still\]\) :is\(([^)]*)\) \.blink\{animation:bit-blink/.exec(block);
     ok(blinkRule && blinkRule[1] === floats[1] && /\.bit \.blink\{opacity:0\}/.test(css), 'blinking only where Bit floats; anywhere else the eyes stay open');
   }
@@ -917,6 +917,81 @@ const imp = A => { A.ACT['imp-open'](); const h = A.els.app.innerHTML; A.ACT['im
     console.log('T 2.6 ladder: 21 days,', rounds, 'rounds,', types, 'written from memory,', hears, 'heard and written,', sit.length, 'words sit, most waiting at the gate', waitMax);
   }
 }
+// ---- 2.10: a skin the child owns can be upgraded three times for coins ----
+{
+  const dec = (d, h = 16) => new Date(2026, 11, d, h, 0, 0).getTime();
+  const A = fresh({ t: dec(2) }, { lvl: 1, coins: 0, news: 'frost26', shopSeen: 22, outfits: { ninja: '2026-11-20', 'fn-polarlicht': '2026-12-01' }, outfit: 'ninja' });
+  const tap = (act, o) => A.ACT[act]({ dataset: { o } }), html = () => { A.render(); return A.els.app.innerHTML }, text = h => h.replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  const looks = ['', 'classic'].concat(A.OUTFITS.map(o => o.id));
+  // prices: one, two and three times the price of the skin, at least 60
+  ok([1, 2, 3].map(n => A.starCost('ninja', n)).join() === '60,120,180' && [1, 2, 3].map(n => A.starCost('fn-polarlicht', n)).join() === '500,1000,1500' && A.starCost('', 2) === 120 && A.starCost('classic', 3) === 180, 'a step costs 1, 2 and 3 times the skin, at least 60');
+  const sink = looks.reduce((n, id) => n + A.starCost(id, 1) + A.starCost(id, 2) + A.starCost(id, 3), 0), skins = A.OUTFITS.reduce((n, o) => n + o.cost, 0);
+  ok(skins === 3855 && sink === 24120, 'all skins cost ' + skins + ', all upgrades ' + sink);
+  // nothing without owning it, nothing without coins
+  ok(A.buyStar('dragon') === 0 && A.buyStar('gibt-es-nicht') === 0 && A.buyStar('toString') === 0 && A.starsOf('dragon') === 0, 'a skin that is not owned cannot be upgraded');
+  const purse = A.S.prog.coins;      // a few coins from the badge for the first skin, not enough for a step
+  ok(purse < 60 && A.buyStar('ninja') === 0 && A.S.prog.coins === purse && A.starsOf('ninja') === 0, 'too few coins, no step: ' + purse);
+  A.S.prog.stars.dragon = 3; ok(A.starsOf('dragon') === 0 && !/class="rays"/.test(A.bit('happy', 'dragon')), 'stars count only for a skin one has'); delete A.S.prog.stars.dragon;
+  // the three steps, each paid once, then the top
+  A.S.prog.coins = 400;
+  ok(A.buyStar('ninja') === 1 && A.S.prog.coins === 340, 'step one for 60');
+  ok(A.buyStar('ninja') === 2 && A.S.prog.coins === 220 && A.buyStar('ninja') === 3 && A.S.prog.coins === 40, 'steps two and three for 120 and 180');
+  ok(A.buyStar('ninja') === 0 && A.S.prog.coins === 40 && A.starsOf('ninja') === 3, 'nothing above three stars');
+  // what one sees: gold streak from one star, twinkling stars from two, rays from three; and nothing of it without
+  const pic = (id, n) => A.bit('happy', id, '', n), has = (h, re) => (h.match(re) || []).length;
+  for (const id of ['ninja', 'fn-polarlicht', '', 'classic']) {
+    const h = [0, 1, 2, 3].map(n => pic(id, n)), plainLook = id === '' || id === 'classic';
+    ok(has(h[0], /class="twk"/g) === 0 && has(h[0], /class="rays"/g) === 0 && !/ up\d/.test(h[0]) && has(h[0], /<mask /g) === (plainLook ? 0 : 1) && !/#FFD84D/.test(h[0]), '"' + id + '" without stars looks as before');
+    ok(/ shiny/.test(h[1]) && / up1/.test(h[1]) && /stop-color="#FFD84D"/.test(h[1]) && !/stop-color="#fff"/.test(h[1]) && has(h[1], /<mask /g) === 1 && has(h[1], /class="twk"/g) === 0, '"' + id + '" one star: the streak is gold');
+    ok(has(h[2], /class="twk"/g) === 5 && has(h[2], /class="rays"/g) === 0 && / up2/.test(h[2]), '"' + id + '" two stars: five little stars');
+    ok(has(h[3], /class="twk"/g) === 5 && has(h[3], /class="rays"/g) === 1 && / up3/.test(h[3]), '"' + id + '" three stars: rays as well');
+    ok(!(id in A.PICS) || (has(h[3], /<svg width="360" height="360">/g) === 1 && h[3].indexOf('<svg width="360"') < h[3].indexOf('<image') && has(h[2], /<svg /g) === 1), '"' + id + '": with rays the picture stays cut to its cell');
+    const body = h[3].indexOf(id in A.PICS ? '<image' : '<g id="bd');
+    ok(h[3].indexOf('class="rays"') < body && body < h[3].indexOf('class="twk"'), '"' + id + '": the rays lie behind the figure, the stars in front');
+    ok(/<image/.test(h[3]) === (id in A.PICS) && (id in A.PICS || has(h[3], /transform="scale\(0\.333/g) === 3), '"' + id + '": a drawn figure scales streak, rays and stars to its size');
+  }
+  ok(/class="rays"/.test(A.bit('happy')) && /class="rays"/.test(A.bit('happy', 'ninja')) && !/class="rays"/.test(A.bit('happy', 'fn-polarlicht')), 'the figure shows the stars it has: ninja three, the other none');
+  ok(!/NaN|undefined/.test(pic('ninja', 3) + pic('', 3)), 'no NaN in the drawing');
+  // the shop: stars on what one owns, a button to upgrade until the top is reached
+  A.S.view = 'shop'; const shop = html();
+  ok(has(shop, /data-act="star-open"/g) === 3 && !/data-act="star-open" data-o="ninja"/.test(shop) && !/data-act="star-open" data-o="dragon"/.test(shop) && /data-act="star-open" data-o="fn-polarlicht"/.test(shop) && /data-act="star-open" data-o=""/.test(shop), 'upgrade buttons for Bit, Bit Klassik and the skin that is not at the top');
+  ok(has(shop, /aria-label="\d von 3 Sternen"/g) === 4 && has(shop, /aria-label="3 von 3 Sternen"/g) === 1 && has(shop, /aria-label="0 von 3 Sternen"/g) === 3, 'four owned looks show their stars');
+  ok(/Einen Skin, den du hast, kannst du dreimal aufwerten/.test(text(shop)), 'the shop says so');
+  // the sheet: preview, three steps with prices; too few coins: no button to buy
+  tap('star-open', 'ninja'); ok(!A.S.sheet, 'a skin at the top has no sheet');
+  tap('star-open', 'dragon'); ok(!A.S.sheet, 'nor one that is not owned');
+  tap('star-open', 'fn-polarlicht'); let h = html(), t = text(h);
+  ok(A.S.sheet && A.S.sheet.type === 'star' && /Aurora-Legende aufwerten/.test(t) && /So sieht es aus: Goldglanz/.test(t) && /Goldglanz/.test(t) && /Funkeln/.test(t) && /Strahlenkranz/.test(t), 'the sheet names the skin and the three steps');
+  ok(/500/.test(t) && /1\.000/.test(t) && /1\.500/.test(t) && /Du hast 40 Münzen\. Für Goldglanz fehlen dir noch 460\./.test(t) && !/data-act="star-buy"/.test(h), 'prices shown; 40 coins are not enough and there is no button to buy');
+  ok(/class="bit pic[^"]* up1[^"]* up-bit/.test(h.slice(h.indexOf('upsheet'))) && A.starsOf('fn-polarlicht') === 0, 'the figure in the sheet shows the next step before it is bought');
+  A.ACT['star-buy'](); ok(A.S.prog.coins === 40 && A.starsOf('fn-polarlicht') === 0, 'and the action buys nothing either');
+  ok(!/nur noch|sonst|verf[aä]ll|beeil|schnell|Uhr|heute/i.test(t), 'no word that presses: ' + t.slice(0, 80));
+  A.S.prog.coins = 2000; h = html(); ok(/data-act="star-buy"/.test(h) && /Für\s+500 aufwerten/.test(text(h)), 'with enough coins the button names the price');
+  A.ACT['star-buy'](); h = html(); t = text(h);
+  ok(A.starsOf('fn-polarlicht') === 1 && A.S.prog.coins === 1500 && A.S.sheet.done === 1 && /Goldglanz freigeschaltet!/.test(t) && /hat jetzt 1 von 3 Sternen/.test(t) && !/data-act="star-buy"/.test(h), 'bought: one star, 500 paid, the sheet says so and sells nothing more');
+  A.ACT['star-buy'](); A.ACT['star-buy'](); ok(A.starsOf('fn-polarlicht') === 1 && A.S.prog.coins === 1500, 'a second quick tap does not buy the next step');
+  A.ACT['sheet-close'](); ok(!A.S.sheet, 'the sheet closes');
+  tap('star-open', 'fn-polarlicht'); ok(/So sieht es aus: Funkeln/.test(text(html())), 'opened again it offers the next step'); A.ACT['star-buy'](); ok(A.starsOf('fn-polarlicht') === 2 && A.S.prog.coins === 500, 'step two for 1000');
+  A.ACT['sheet-close'](); tap('star-open', 'fn-polarlicht'); ok(/fehlen dir noch 1\.000/.test(text(html())), 'step three costs 1500, 1000 are missing'); A.ACT['sheet-close']();
+  tap('star-open', ''); A.ACT['star-buy'](); ok(A.S.prog.stars.bit === 1 && A.S.prog.coins === 440 && /stop-color="#FFD84D"/.test(A.bit('happy', '')), 'Bit himself can be upgraded too, saved under „bit“');
+  A.ACT['sheet-close']();
+  // saved and loaded again
+  const B = load({ clock: { t: dec(3) }, storage: A.mem });
+  ok(B.starsOf('ninja') === 3 && B.starsOf('fn-polarlicht') === 2 && B.starsOf('') === 1 && B.starsOf('classic') === 0 && B.S.prog.coins === 440, 'stars and coins survive saving and loading');
+  // odd values in a save do no harm
+  const C = fresh({ t: dec(2) }, { outfits: { ninja: 'x', 'fn-polarlicht': 'x', dragon: 'x' }, stars: { ninja: 'quatsch', 'fn-polarlicht': 7.9, dragon: -2, bit: null } });
+  ok(C.starsOf('ninja') === 0 && C.starsOf('fn-polarlicht') === 3 && C.starsOf('dragon') === 0 && C.starsOf('') === 0, 'odd star values: nothing, the top, nothing, nothing');
+  const D = fresh({ t: dec(2) }, { stars: 'kaputt', outfit: 'ninja', outfits: { ninja: 'x' } }); D.S.view = 'shop'; let err = ''; try { D.render() } catch (e) { err = e.message }
+  ok(!err && D.S.prog.stars && typeof D.S.prog.stars === 'object' && D.starsOf('ninja') === 0, 'a damaged stars field is replaced, the shop still opens ' + err);
+  // told once, and only at a start that has nothing more important to say
+  const N = load({ clock: { t: dec(2) }, storage: { 'wordbox.units.v1': JSON.stringify(units), 'wordbox.prog.v1': JSON.stringify({ v: 1, econ: 2, tempo: 'fast', onboarded: true, v2: true, sound: false, speak: false, goal: 150, goalDay: '', lvl: 1, news: 'frost26', shopSeen: 22 }) } });
+  N.timers.slice().forEach(f => f()); ok(/Werte deine Skins auf/.test(N.els.toast.innerHTML) && N.S.prog.newsUp === N.NEWS_UP[0], 'a save from 2.9 hears of the upgrades: ' + N.els.toast.innerHTML.replace(/<[^>]+>/g, ''));
+  const N2 = load({ clock: { t: dec(2, 18) }, storage: N.mem }); N2.timers.slice().forEach(f => f()); ok(!/Werte deine Skins/.test(N2.els.toast.innerHTML), 'not a second time');
+  const O = load({ clock: { t: dec(2) }, storage: { 'wordbox.units.v1': JSON.stringify(units), 'wordbox.prog.v1': JSON.stringify({ v: 1, econ: 2, tempo: 'fast', onboarded: true, v2: true, sound: false, speak: false, goal: 150, goalDay: '', lvl: 1, news: '2.6', shopSeen: 14 }) } });
+  O.timers.slice().forEach(f => f()); ok(/neuen Look/.test(O.els.toast.innerHTML) && !/Werte deine Skins/.test(O.els.toast.innerHTML) && O.S.prog.newsUp !== O.NEWS_UP[0], 'who has not heard of the winter line yet hears that first');
+  const O2 = load({ clock: { t: dec(2, 18) }, storage: O.mem }); O2.timers.slice().forEach(f => f()); ok(/Werte deine Skins auf/.test(O2.els.toast.innerHTML), 'and of the upgrades at the next start');
+  console.log('T 2.10 upgrades: all skins', skins, 'coins, all upgrades', sink, 'coins');
+}
 // ---- 90 days of play with a fixed dice: the books always balance ----
 {
   let seed = 20261118; const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff };
@@ -955,6 +1030,10 @@ const imp = A => { A.ACT['imp-open'](); const h = A.els.app.innerHTML; A.ACT['im
   const p = A.S.prog; ok(p.chestsWon >= p.chestsOpened && p.chestsOpened === opened, 'every opened chest was won first: ' + p.chestsWon + ' won, ' + opened + ' opened');
   ok(boostedRounds / rounds < .3, 'the booster stays a small extra: ' + boostedRounds + ' of ' + rounds + ' rounds boosted');
   ok(chestSkins <= 12, 'skins from chests in 90 days: not a flood (how many on average is measured over many runs, see CHEST): ' + chestSkins);
+  // The shop must not run dry: at the pace of this run, how many days until every skin and every upgrade is paid for?
+  { const looks = ['', 'classic'].concat(A.OUTFITS.map(o => o.id)), stock = A.OUTFITS.reduce((n, o) => n + o.cost, 0) + looks.reduce((n, id) => n + A.starCost(id, 1) + A.starCost(id, 2) + A.starCost(id, 3), 0), perDay = p.coinsEarned / 90;
+    ok(stock / perDay > 270, 'the shop lasts: ' + stock + ' coins of things to buy, ' + Math.round(perDay) + ' coins a day, ' + Math.round(stock / perDay) + ' days');
+    console.log('T shop: stock', stock, 'coins,', Math.round(perDay), 'coins a day,', Math.round(stock / perDay), 'days until everything is bought (skins alone:', Math.round(A.OUTFITS.reduce((n, o) => n + o.cost, 0) / perDay), 'days)') }
   console.log('T play-through: 90 days,', rounds, 'rounds,', chestSkins, 'skins from chests,', boostedRounds, 'boosted,', p.chestsWon, 'chests won,', opened, 'opened,', p.chestUps, 'upgrades,', coinsFromChests, 'coins from chests, wallet', p.coins, '(earned ' + p.coinsEarned + '), level', A.levelInfo(p.xp).n, ', most chests waiting', maxInv);
 }
 console.log(fails ? fails + ' FAILED' : 'ALL OK'); process.exitCode = fails ? 1 : 0;
