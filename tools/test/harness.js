@@ -47,7 +47,8 @@ function load(opts = {}) {
     TIERS, CHEST, STREAK_CHESTS, addChest, dayChest, rollLoot, applyLoot, tapChest, addBoost, useBoost, xpMult, questTier, questSlots, track,
     ANDROID, IOS, STANDALONE, backStep, armBack, installCard, unitFile, unitFileName, startReview, saveImport, go, toast,
     ATTEMPTS, UPGRADE, SFX, chestUpNotes, chestArt, STARS, STAR_MAX, starsOf, starCost, buyStar, NEWS_UP, PICS, PIC_CELL, FREE_LOOKS, winterOn, shopOutfits, BLINK, BLINK_CELL, shinyLook, auraLook, applyTheme, knownLook, ownsLook, giveLook, chestSkins, advSkin, advOwed, lookName, NEWS, ladderType, ladderTypes, mustWrite, canHear, gateHolds, targetLacksWrite, targetWantsWrite, writing, applicable, LADDER, WRITE_SHARE, MIX_W, answerTyped, viewQuiz,
-    ADVENT, ADVENT_YEAR, ADV_ORDER, advStarted, advSeason, advReady, advOpened, advCount, advWaiting, advOpen, advLine, advReadPack, advSave, advImport, advClear, advPlain, advPic, adventCard, viewAdvent, viewDoor, advSettings, get advPack() { return advPack } };`;
+    ADVENT, ADVENT_YEAR, ADV_ORDER, advStarted, advSeason, advReady, advOpened, advCount, advWaiting, advOpen, advLine, advReadPack, advSave, advImport, advClear, advPlain, advPic, adventCard, viewAdvent, viewDoor, advSettings, get advPack() { return advPack },
+    IN, VERB_LVL, VERB_MILES, VERB_TRIO, drillWords, drillOn, drillWant, drillPick, vcard, vstars, goldCount, allGold, verbType, drillQs, verbRound, checkForm, answerForms, ppAlts, ppWrong, pairOpts, nextVerbMile, payVerbMiles, viewVerbs, verbHomeCard };`;
   const fn = new Function(...names, body + expose);
   const api = fn(...names.map(n => env[n]));
   api.root = env.document.documentElement;

@@ -3,14 +3,14 @@ const units = lists();
 const day = (y, m, d, h = 10) => new Date(y, m - 1, d, h, 0, 0).getTime();
 const ymd = t => { const x = new Date(t); return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0') };
 let fails = 0; const ok = (c, msg) => { if (!c) { fails++; console.log('  FAIL', msg) } };
-const fresh = (clock, extra) => load({ clock, storage: { 'wordbox.units.v1': JSON.stringify(units), 'wordbox.prog.v1': JSON.stringify(Object.assign({ v: 1, econ: 2, tempo: 'fast', onboarded: true, v2: true, sound: false, speak: false, goal: 150, goalDay: '', targetsDone: 0, newsUp: 'stars1' }, extra || {})) } });      // newsUp: the line about upgrades (2.10) has been said; the block on upgrades tests it
+const fresh = (clock, extra) => load({ clock, storage: { 'wordbox.units.v1': JSON.stringify(units), 'wordbox.prog.v1': JSON.stringify(Object.assign({ v: 1, econ: 2, tempo: 'fast', onboarded: true, v2: true, sound: false, speak: false, goal: 150, goalDay: '', targetsDone: 0, newsUp: 'stars1', newsVerb: 'verbs1' }, extra || {})) } });      // newsUp, newsVerb: the lines about upgrades (2.10) and the Verb-Jagd (2.11) have been said; their own blocks test them
 // plays one round; right = function(i) → answer question i correctly?
 function play(A, ids, mode, right = () => true, n = 10, opts) {
   A.startRound(ids, mode, n, opts); const Q = A.S.quiz; if (!Q) return null;
   let i = 0;
   while (A.S.quiz) {
     const q = A.S.quiz.list[A.S.quiz.i];
-    if (q.type === 'type' || q.type === 'hear') A.settle(right(i), false); else A.answerMC(right(i) ? q.options.indexOf(q.answer) : q.options.findIndex(o => o !== q.answer));
+    if (!q.options) A.settle(right(i), false); else A.answerMC(right(i) ? q.options.indexOf(q.answer) : q.options.findIndex(o => o !== q.answer));
     i++; A.nextQ();
   }
   return A.S.result;
@@ -900,7 +900,8 @@ const imp = A => { A.ACT['imp-open'](); const h = A.els.app.innerHTML; A.ACT['im
   // three weeks of daily play: words still reach Fach 4 and 5, nothing piles up in front of the gate
   {
     let seed = 2611; const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff };
-    const clock = { t: at(16) }, A = load({ clock, speech: true, storage: prog({}) }), all = A.S.words.map(x => x.id); let rounds = 0, maxWritten = 0, waitMax = 0, hears = 0, types = 0;
+    // The Karteikasten alone, as it was measured in 2.6: the Verb-Jagd (2.11) takes three places of ten and has its own week test.
+    const clock = { t: at(16) }, A = load({ clock, speech: true, storage: prog({}, { verbDrill: false }) }), all = A.S.words.map(x => x.id); let rounds = 0, maxWritten = 0, waitMax = 0, hears = 0, types = 0;
     for (let d = 0; d < 21; d++) {
       clock.t = at(16) + d * DAY;
       for (let r = 0; r < 2; r++) {
@@ -984,10 +985,10 @@ const imp = A => { A.ACT['imp-open'](); const h = A.els.app.innerHTML; A.ACT['im
   const D = fresh({ t: dec(2) }, { stars: 'kaputt', outfit: 'ninja', outfits: { ninja: 'x' } }); D.S.view = 'shop'; let err = ''; try { D.render() } catch (e) { err = e.message }
   ok(!err && D.S.prog.stars && typeof D.S.prog.stars === 'object' && D.starsOf('ninja') === 0, 'a damaged stars field is replaced, the shop still opens ' + err);
   // told once, and only at a start that has nothing more important to say
-  const N = load({ clock: { t: dec(2) }, storage: { 'wordbox.units.v1': JSON.stringify(units), 'wordbox.prog.v1': JSON.stringify({ v: 1, econ: 2, tempo: 'fast', onboarded: true, v2: true, sound: false, speak: false, goal: 150, goalDay: '', lvl: 1, news: 'frost26', shopSeen: 22 }) } });
+  const N = load({ clock: { t: dec(2) }, storage: { 'wordbox.units.v1': JSON.stringify(units), 'wordbox.prog.v1': JSON.stringify({ v: 1, econ: 2, tempo: 'fast', onboarded: true, v2: true, sound: false, speak: false, goal: 150, goalDay: '', lvl: 1, newsVerb: 'verbs1', news: 'frost26', shopSeen: 22 }) } });
   N.timers.slice().forEach(f => f()); ok(/Werte deine Skins auf/.test(N.els.toast.innerHTML) && N.S.prog.newsUp === N.NEWS_UP[0], 'a save from 2.9 hears of the upgrades: ' + N.els.toast.innerHTML.replace(/<[^>]+>/g, ''));
   const N2 = load({ clock: { t: dec(2, 18) }, storage: N.mem }); N2.timers.slice().forEach(f => f()); ok(!/Werte deine Skins/.test(N2.els.toast.innerHTML), 'not a second time');
-  const O = load({ clock: { t: dec(2) }, storage: { 'wordbox.units.v1': JSON.stringify(units), 'wordbox.prog.v1': JSON.stringify({ v: 1, econ: 2, tempo: 'fast', onboarded: true, v2: true, sound: false, speak: false, goal: 150, goalDay: '', lvl: 1, news: '2.6', shopSeen: 14 }) } });
+  const O = load({ clock: { t: dec(2) }, storage: { 'wordbox.units.v1': JSON.stringify(units), 'wordbox.prog.v1': JSON.stringify({ v: 1, econ: 2, tempo: 'fast', onboarded: true, v2: true, sound: false, speak: false, goal: 150, goalDay: '', lvl: 1, newsVerb: 'verbs1', news: '2.6', shopSeen: 14 }) } });
   O.timers.slice().forEach(f => f()); ok(/neuen Look/.test(O.els.toast.innerHTML) && !/Werte deine Skins/.test(O.els.toast.innerHTML) && O.S.prog.newsUp !== O.NEWS_UP[0], 'who has not heard of the winter line yet hears that first');
   const O2 = load({ clock: { t: dec(2, 18) }, storage: O.mem }); O2.timers.slice().forEach(f => f()); ok(/Werte deine Skins auf/.test(O2.els.toast.innerHTML), 'and of the upgrades at the next start');
   console.log('T 2.10 upgrades: all skins', skins, 'coins, all upgrades', sink, 'coins');
@@ -995,7 +996,7 @@ const imp = A => { A.ACT['imp-open'](); const h = A.els.app.innerHTML; A.ACT['im
 // ---- 90 days of play with a fixed dice: the books always balance ----
 {
   let seed = 20261118; const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff };
-  const clock = { t: new Date(2026, 10, 18, 7, 0, 0).getTime() }; let A = fresh(clock, { lvl: 1, coins: 0 });
+  const clock = { t: new Date(2026, 10, 18, 7, 0, 0).getTime() }; let A = fresh(clock, { lvl: 1, coins: 0, verbDrill: false });      // the lasting economy; the Verb-Jagd pays its five or six chests once (verben.test.js), measured: boosted rounds 20.6 % → 22.4 % over 25 runs
   const all = A.S.words.map(w => w.id); let rounds = 0, opened = 0, coinsFromChests = 0, maxInv = 0, boostedRounds = 0, chestSkins = 0, bad = [];
   const note = m => { if (bad.length < 6) bad.push(m) };
   for (let d = 0; d < 90; d++) {
@@ -1011,7 +1012,7 @@ const imp = A => { A.ACT['imp-open'](); const h = A.els.app.innerHTML; A.ACT['im
       let n = 0;
       while (A.S.quiz) {
         const q = A.S.quiz.list[A.S.quiz.i], right = rnd() < acc;
-        if (q.type === 'type' || q.type === 'hear') A.settle(right, false); else A.answerMC(right ? q.options.indexOf(q.answer) : q.options.findIndex(o => o !== q.answer));
+        if (!q.options) A.settle(right, false); else A.answerMC(right ? q.options.indexOf(q.answer) : q.options.findIndex(o => o !== q.answer));
         if (quit && ++n >= 4) { A.finish(true); break }
         A.nextQ();
       }

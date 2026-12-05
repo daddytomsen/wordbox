@@ -10,7 +10,8 @@
       "pos": "verb",
       "past": "was / were",
       "page": "292",
-      "note": "simple past: was/were /wɒz/wɜː/"
+      "note": "simple past: was/were /wɒz/wɜː/ · past participle: been /biːn/",
+      "pp": "been"
     },
     {
       "id": "irregular-verbs-002",
@@ -20,7 +21,8 @@
       "pos": "verb",
       "past": "became",
       "page": "292",
-      "note": "simple past: became /bɪˈkeɪm/"
+      "note": "simple past: became /bɪˈkeɪm/ · past participle: become /bɪˈkʌm/",
+      "pp": "become"
     },
     {
       "id": "irregular-verbs-003",
@@ -30,7 +32,8 @@
       "pos": "verb",
       "past": "began",
       "page": "292",
-      "note": "simple past: began /bɪˈgæn/"
+      "note": "simple past: began /bɪˈgæn/ · past participle: begun /bɪˈgʌn/",
+      "pp": "begun"
     },
     {
       "id": "irregular-verbs-004",
@@ -40,7 +43,8 @@
       "pos": "verb",
       "past": "bet",
       "page": "292",
-      "note": "simple past: bet /bet/"
+      "note": "simple past: bet /bet/ · past participle: bet /bet/",
+      "pp": "bet"
     },
     {
       "id": "irregular-verbs-005",
@@ -50,7 +54,8 @@
       "pos": "verb",
       "past": "bit",
       "page": "292",
-      "note": "simple past: bit /bɪt/"
+      "note": "simple past: bit /bɪt/ · past participle: bitten /ˈbɪt(ə)n/",
+      "pp": "bitten"
     },
     {
       "id": "irregular-verbs-006",
@@ -60,7 +65,8 @@
       "pos": "verb",
       "past": "blew up",
       "page": "292",
-      "note": "simple past: blew up /ˌbluː ˈʌp/"
+      "note": "simple past: blew up /ˌbluː ˈʌp/ · past participle: blown up /ˌbləʊn ˈʌp/",
+      "pp": "blown up"
     },
     {
       "id": "irregular-verbs-007",
@@ -70,7 +76,8 @@
       "pos": "verb",
       "past": "broke",
       "page": "292",
-      "note": "simple past: broke /brəʊk/"
+      "note": "simple past: broke /brəʊk/ · past participle: broken /ˈbrəʊkən/",
+      "pp": "broken"
     },
     {
       "id": "irregular-verbs-008",
@@ -80,7 +87,8 @@
       "pos": "verb",
       "past": "brought",
       "page": "292",
-      "note": "simple past: brought /brɔːt/"
+      "note": "simple past: brought /brɔːt/ · past participle: brought /brɔːt/",
+      "pp": "brought"
     },
     {
       "id": "irregular-verbs-009",
@@ -90,7 +98,8 @@
       "pos": "verb",
       "past": "built",
       "page": "292",
-      "note": "simple past: built /bɪlt/"
+      "note": "simple past: built /bɪlt/ · past participle: built /bɪlt/",
+      "pp": "built"
     },
     {
       "id": "irregular-verbs-010",
@@ -100,7 +109,8 @@
       "pos": "verb",
       "past": "burnt / burned",
       "page": "292",
-      "note": "simple past: burnt/burned /bɜːnt/bɜːnd/"
+      "note": "simple past: burnt/burned /bɜːnt/bɜːnd/ · past participle: burnt/burned /bɜːnt/bɜːnd/",
+      "pp": "burnt / burned"
     },
     {
       "id": "irregular-verbs-011",
@@ -110,7 +120,8 @@
       "pos": "verb",
       "past": "bought",
       "page": "292",
-      "note": "simple past: bought /bɔːt/"
+      "note": "simple past: bought /bɔːt/ · past participle: bought /bɔːt/",
+      "pp": "bought"
     },
     {
       "id": "irregular-verbs-012",
@@ -120,7 +131,8 @@
       "pos": "verb",
       "past": "caught",
       "page": "292",
-      "note": "simple past: caught /kɔːt/"
+      "note": "simple past: caught /kɔːt/ · past participle: caught /kɔːt/",
+      "pp": "caught"
     },
     {
       "id": "irregular-verbs-013",
@@ -130,7 +142,8 @@
       "pos": "verb",
       "past": "chose",
       "page": "292",
-      "note": "simple past: chose /tʃəʊz/"
+      "note": "simple past: chose /tʃəʊz/ · past participle: chosen /ˈtʃəʊzən/",
+      "pp": "chosen"
     },
     {
       "id": "irregular-verbs-014",
@@ -140,7 +153,8 @@
       "pos": "verb",
       "past": "came",
       "page": "292",
-      "note": "simple past: came /keɪm/"
+      "note": "simple past: came /keɪm/ · past participle: come /kʌm/",
+      "pp": "come"
     },
     {
       "id": "irregular-verbs-015",
@@ -150,7 +164,8 @@
       "pos": "verb",
       "past": "cost",
       "page": "292",
-      "note": "simple past: cost /kɒst/"
+      "note": "simple past: cost /kɒst/ · past participle: cost /kɒst/",
+      "pp": "cost"
     },
     {
       "id": "irregular-verbs-016",
@@ -160,7 +175,8 @@
       "pos": "verb",
       "past": "crept",
       "page": "292",
-      "note": "simple past: crept /krept/"
+      "note": "simple past: crept /krept/ · past participle: crept /krept/",
+      "pp": "crept"
     },
     {
       "id": "irregular-verbs-017",
@@ -170,7 +186,8 @@
       "pos": "verb",
       "past": "cut",
       "page": "292",
-      "note": "simple past: cut /kʌt/"
+      "note": "simple past: cut /kʌt/ · past participle: cut /kʌt/",
+      "pp": "cut"
     },
     {
       "id": "irregular-verbs-018",
@@ -180,7 +197,8 @@
       "pos": "verb",
       "past": "did",
       "page": "292",
-      "note": "simple past: did /dɪd/"
+      "note": "simple past: did /dɪd/ · past participle: done /dʌn/",
+      "pp": "done"
     },
     {
       "id": "irregular-verbs-019",
@@ -190,7 +208,8 @@
       "pos": "verb",
       "past": "drew",
       "page": "292",
-      "note": "simple past: drew /druː/"
+      "note": "simple past: drew /druː/ · past participle: drawn /drɔːn/",
+      "pp": "drawn"
     },
     {
       "id": "irregular-verbs-020",
@@ -200,7 +219,8 @@
       "pos": "verb",
       "past": "drank",
       "page": "292",
-      "note": "simple past: drank /dræŋk/"
+      "note": "simple past: drank /dræŋk/ · past participle: drunk /drʌŋk/",
+      "pp": "drunk"
     },
     {
       "id": "irregular-verbs-021",
@@ -210,7 +230,8 @@
       "pos": "verb",
       "past": "drove",
       "page": "292",
-      "note": "simple past: drove /drəʊv/"
+      "note": "simple past: drove /drəʊv/ · past participle: driven /ˈdrɪvn/",
+      "pp": "driven"
     },
     {
       "id": "irregular-verbs-022",
@@ -220,7 +241,8 @@
       "pos": "verb",
       "past": "ate",
       "page": "292",
-      "note": "simple past: ate /et/"
+      "note": "simple past: ate /et/ · past participle: eaten /ˈiːt(ə)n/",
+      "pp": "eaten"
     },
     {
       "id": "irregular-verbs-023",
@@ -230,7 +252,8 @@
       "pos": "verb",
       "past": "fell",
       "page": "292",
-      "note": "simple past: fell /fel/"
+      "note": "simple past: fell /fel/ · past participle: fallen /ˈfɔːlən/",
+      "pp": "fallen"
     },
     {
       "id": "irregular-verbs-024",
@@ -240,7 +263,8 @@
       "pos": "verb",
       "past": "fed",
       "page": "292",
-      "note": "simple past: fed /fed/"
+      "note": "simple past: fed /fed/ · past participle: fed /fed/",
+      "pp": "fed"
     },
     {
       "id": "irregular-verbs-025",
@@ -250,7 +274,8 @@
       "pos": "verb",
       "past": "felt",
       "page": "292",
-      "note": "simple past: felt /felt/"
+      "note": "simple past: felt /felt/ · past participle: felt /felt/",
+      "pp": "felt"
     },
     {
       "id": "irregular-verbs-026",
@@ -260,7 +285,8 @@
       "pos": "verb",
       "past": "fought",
       "page": "292",
-      "note": "simple past: fought /fɔːt/"
+      "note": "simple past: fought /fɔːt/ · past participle: fought /fɔːt/",
+      "pp": "fought"
     },
     {
       "id": "irregular-verbs-027",
@@ -270,7 +296,8 @@
       "pos": "verb",
       "past": "found",
       "page": "292",
-      "note": "simple past: found /faʊnd/"
+      "note": "simple past: found /faʊnd/ · past participle: found /faʊnd/",
+      "pp": "found"
     },
     {
       "id": "irregular-verbs-028",
@@ -280,7 +307,8 @@
       "pos": "verb",
       "past": "flew",
       "page": "292",
-      "note": "simple past: flew /fluː/"
+      "note": "simple past: flew /fluː/ · past participle: flown /fləʊn/",
+      "pp": "flown"
     },
     {
       "id": "irregular-verbs-029",
@@ -290,7 +318,8 @@
       "pos": "verb",
       "past": "forgot",
       "page": "292",
-      "note": "simple past: forgot /fəˈgɒt/"
+      "note": "simple past: forgot /fəˈgɒt/ · past participle: forgotten /fəˈgɒtən/",
+      "pp": "forgotten"
     },
     {
       "id": "irregular-verbs-030",
@@ -300,7 +329,8 @@
       "pos": "verb",
       "past": "got",
       "page": "292",
-      "note": "simple past: got /gɒt/"
+      "note": "simple past: got /gɒt/ · past participle: got/gotten /gɒt/ˈgɒtən/",
+      "pp": "got / gotten"
     },
     {
       "id": "irregular-verbs-031",
@@ -310,7 +340,8 @@
       "pos": "verb",
       "past": "gave",
       "page": "292",
-      "note": "simple past: gave /geɪv/"
+      "note": "simple past: gave /geɪv/ · past participle: given /ˈgɪvən/",
+      "pp": "given"
     },
     {
       "id": "irregular-verbs-032",
@@ -320,7 +351,8 @@
       "pos": "verb",
       "past": "went",
       "page": "292",
-      "note": "simple past: went /went/"
+      "note": "simple past: went /went/ · past participle: gone /gɒn/",
+      "pp": "gone"
     },
     {
       "id": "irregular-verbs-033",
@@ -330,7 +362,8 @@
       "pos": "verb",
       "past": "hung up",
       "page": "292",
-      "note": "simple past: hung up /ˌhʌŋ ˈʌp/"
+      "note": "simple past: hung up /ˌhʌŋ ˈʌp/ · past participle: hung up /ˌhʌŋ ˈʌp/",
+      "pp": "hung up"
     },
     {
       "id": "irregular-verbs-034",
@@ -340,7 +373,8 @@
       "pos": "verb",
       "past": "had",
       "page": "292",
-      "note": "simple past: had /hæd/"
+      "note": "simple past: had /hæd/ · past participle: had /hæd/",
+      "pp": "had"
     },
     {
       "id": "irregular-verbs-035",
@@ -350,7 +384,8 @@
       "pos": "verb",
       "past": "heard",
       "page": "292",
-      "note": "simple past: heard /hɜːd/"
+      "note": "simple past: heard /hɜːd/ · past participle: heard /hɜːd/",
+      "pp": "heard"
     },
     {
       "id": "irregular-verbs-036",
@@ -360,7 +395,8 @@
       "pos": "verb",
       "past": "hid",
       "page": "292",
-      "note": "simple past: hid /hɪd/"
+      "note": "simple past: hid /hɪd/ · past participle: hidden /ˈhɪd(ə)n/",
+      "pp": "hidden"
     },
     {
       "id": "irregular-verbs-037",
@@ -370,7 +406,8 @@
       "pos": "verb",
       "past": "held up",
       "page": "292",
-      "note": "simple past: held up /ˌheld ˈʌp/"
+      "note": "simple past: held up /ˌheld ˈʌp/ · past participle: held up /ˌheld ˈʌp/",
+      "pp": "held up"
     },
     {
       "id": "irregular-verbs-038",
@@ -380,7 +417,8 @@
       "pos": "verb",
       "past": "held",
       "page": "292",
-      "note": "simple past: held /held/"
+      "note": "simple past: held /held/ · past participle: held /held/",
+      "pp": "held"
     },
     {
       "id": "irregular-verbs-039",
@@ -390,7 +428,8 @@
       "pos": "verb",
       "past": "hurt",
       "page": "292",
-      "note": "simple past: hurt /hɜːt/"
+      "note": "simple past: hurt /hɜːt/ · past participle: hurt /hɜːt/",
+      "pp": "hurt"
     },
     {
       "id": "irregular-verbs-040",
@@ -400,7 +439,8 @@
       "pos": "verb",
       "past": "kept",
       "page": "292",
-      "note": "simple past: kept /kept/"
+      "note": "simple past: kept /kept/ · past participle: kept /kept/",
+      "pp": "kept"
     },
     {
       "id": "irregular-verbs-041",
@@ -410,7 +450,8 @@
       "pos": "verb",
       "past": "knew",
       "page": "292",
-      "note": "simple past: knew /njuː/"
+      "note": "simple past: knew /njuː/ · past participle: known /nəʊn/",
+      "pp": "known"
     }
   ]
 }

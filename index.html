@@ -27,6 +27,7 @@
   --bg:#F3F5FB; --surface:#FFFFFF; --surface-2:#EDF0F9; --ink:#1B2250; --ink-2:#515B85; --ink-3:#626B90;
   --line:#E0E5F3; --line-2:#CBD2E9; --edge:#808ABA;           /* edge: outline of inputs and answer cards, 3:1 on the page */
   --royal:#3755EE; --royal-deep:#2538B8; --royal-ink:#FFFFFF; --royal-soft:#E4E9FF;
+  --bronze:#F2C29A; --bronze-deep:#C98A55; --bronze-ink:#4A2608; --silver:#DDE3EE; --silver-deep:#A3AEC4; --silver-ink:#1F2A44;      /* Verb-Karten: metal, the same in light and dark */
   --gold:#FFC21A; --gold-deep:#E3A100; --gold-soft:#FFF3CC; --gold-ink:#6B4A00; --gold-text:#8F6100;
   --flame:#FF8A1F; --flame-soft:#FFEBD9; --flame-text:#B34F08;
   --good:#17A865; --good-deep:#0F8650; --good-soft:#DDF6EA; --good-ink:#0B6B41;
@@ -346,6 +347,39 @@ ol,ul{margin:0;padding:0;list-style:none}
 .loots li{display:flex;align-items:center;gap:10px;font-size:15px}
 .loots .art{width:28px;height:28px;flex:none}
 .loots .bit,.loot .bit{width:52px;height:52px;flex:none}
+.verb-home{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 16px;border:0;border-radius:var(--r-lg);background:var(--hue);color:#fff;box-shadow:0 5px 0 var(--hue-deep)}
+.verb-home:active{transform:translateY(3px);box-shadow:0 2px 0 var(--hue-deep)}
+.verb-home .ic{width:48px;height:48px;border-radius:15px;background:var(--surface);display:grid;place-items:center;flex:none}
+.verb-home .ic .art{width:32px;height:32px}
+.verb-home b{font:900 18px var(--f-ui);display:block}
+.verb-home small{font-size:14px;line-height:1.3;display:block}
+.verb-home .ms{flex:none}
+.vbar{display:block;height:8px;border-radius:999px;background:rgba(255,255,255,.3);margin-top:8px;overflow:hidden}
+.vbar > span{display:block;height:100%;border-radius:999px;background:var(--gold)}
+.vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding-bottom:6px}
+.vc{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:78px;padding:10px 6px;border:2px dashed var(--line-2);border-radius:16px;text-align:center;font:inherit;background:var(--surface);color:var(--ink-3);box-shadow:none}      /* a new card: empty, still to be won */
+.vc b{font:900 16px/1.15 var(--f-ui);overflow-wrap:anywhere}
+.vc .vst{font-size:14px;letter-spacing:2px}
+.vc.s1{border:0;background:var(--bronze);color:var(--bronze-ink);box-shadow:0 4px 0 var(--bronze-deep)}
+.vc.s2{border:0;background:var(--silver);color:var(--silver-ink);box-shadow:0 4px 0 var(--silver-deep)}
+.vc.s3{border:0;background:var(--gold);color:#4A3300;box-shadow:0 4px 0 var(--gold-deep)}
+button.vc:active{transform:translateY(3px);box-shadow:none}
+.vc.mini{display:inline-flex;flex-direction:row;min-height:0;padding:1px 7px;border-radius:7px;font:800 12px var(--f-ui);box-shadow:none;margin-right:8px;letter-spacing:1px}
+.vc.big{width:160px;min-height:110px;margin:0 auto}
+.vc.big b{font-size:22px}
+.vlegend{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--ink-2)}
+.vlegend span{display:flex;align-items:center}
+.vforms{display:flex;flex-direction:column;gap:8px;width:100%;text-align:left}
+.vforms > div{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 12px;border-radius:var(--r-md);background:var(--surface-2)}
+.vforms small{width:112px;flex:none;font:800 12px var(--f-ui);color:var(--ink-2);text-transform:uppercase;letter-spacing:.03em}
+.vforms b{flex:1;font:900 18px var(--f-ui)}
+.pill-verb{background:var(--royal-soft);color:var(--royal)}
+.pill-verb .art{width:16px;height:16px}
+.vcline{font-weight:800}
+.trio{gap:10px}
+.trio-f{display:flex;flex-direction:column;gap:4px}
+.trio-f span{font:800 12px var(--f-ui);color:var(--ink-2);text-transform:uppercase;letter-spacing:.04em}
+.typebox.trio .trio-f input{height:52px;font-size:20px}
 .install{display:flex;flex-direction:column;gap:10px}
 .install .inst-head{display:flex;align-items:center;gap:12px}
 .install .ic{width:44px;height:44px;border-radius:14px;background:var(--royal-soft);color:var(--royal);display:grid;place-items:center;flex:none}
@@ -694,6 +728,8 @@ details.unit summary small{color:var(--ink-3);font-size:13px}
 @keyframes vt-in-up{from{opacity:0;transform:translateY(36px)}}
 @keyframes vt-out-down{to{opacity:0;transform:translateY(24px)}}
 @media (prefers-reduced-motion: no-preference){
+  .vgrid.res .vc{animation:vcPop .55s var(--spring) both;animation-delay:calc(var(--i) * 110ms + .2s)}
+  @keyframes vcPop{from{transform:scale(.4) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}
   .door.is-ready::after{animation:doorRing 1.6s ease-in-out infinite}
   @keyframes doorRing{0%,100%{opacity:.35}50%{opacity:1}}
   .door-dlg.opened{animation:doorIn .5s var(--spring) both}
@@ -784,7 +820,7 @@ details.unit summary small{color:var(--ink-3);font-size:13px}
 const app = document.getElementById('app');
 const toastEl = document.getElementById('toast');
 const DAY = 864e5;
-const APP_VERSION = '2.10';      // must match CACHE in sw.js; tools/check.sh compares both
+const APP_VERSION = '2.11';      // must match CACHE in sw.js; tools/check.sh compares both
 /* Waiting days per box (index = box). 'fast' is the family's physical card box: one box per day,
    so a word answered right every day goes new -> 2 -> 3 -> 4 -> 5 in four days. 'long' spaces further apart.
    Waiting is counted in calendar days: a word answered in the evening is due again the next morning. */
@@ -806,7 +842,7 @@ function freshProg() {
     rounds: 0, perfect: 0, typedRight: 0, pastRight: 0, extraRight: 0, bestCombo: 0, photos: 0, goalDays: 0, goalDay: '', earlyRounds: 0, weekendRounds: 0, speedRounds: 0, modesUsed: {}, mastered: {},
     coins: 0, coinsEarned: 0, freezes: 0, freezeUsed: 0, frozen: {}, roundDays: {}, since2: '', outfit: '', outfits: {}, stars: {}, today: null, quests: null, questsDone: 0, chests: 0, targetsDone: 0,
     badges: {}, w: {}, sel: null, mode: 'mix', len: 10, tempo: 'fast', onboarded: false, v2: false, removedLists: [], targets: [], lvl: 0, shopSeen: 0,
-    inv: [], boost: null, dayChest: '', news: '', newsUp: '', chestsWon: 0, chestsOpened: 0, chestUps: 0, advent: null, updatedAt: 0 };
+    inv: [], boost: null, dayChest: '', news: '', newsUp: '', chestsWon: 0, chestsOpened: 0, chestUps: 0, advent: null, verbs: {}, verbMiles: [], newsVerb: '', updatedAt: 0 };
 }
 
 /* Release 1.3 made XP about five times scarcer (econ 2). Progress saved before that is scaled once,
@@ -821,7 +857,7 @@ function migrateProg(p) {
   if ('sel' in p && p.sel !== null && !Array.isArray(p.sel)) delete p.sel;
   for (const k of ['xp', 'goal', 'streak', 'best', 'rounds', 'perfect', 'typedRight', 'pastRight', 'extraRight', 'bestCombo', 'photos', 'goalDays', 'earlyRounds', 'weekendRounds', 'speedRounds',
     'coins', 'coinsEarned', 'freezes', 'freezeUsed', 'questsDone', 'chests', 'targetsDone', 'len', 'lvl', 'shopSeen', 'clock', 'chestsWon', 'chestsOpened', 'chestUps']) if (k in p && !num(p[k])) delete p[k];
-  for (const k of ['name', 'last', 'goalDay', 'since2', 'outfit', 'mode', 'tempo', 'theme', 'dayChest', 'news', 'newsUp']) if (k in p && typeof p[k] !== 'string') delete p[k];
+  for (const k of ['name', 'last', 'goalDay', 'since2', 'outfit', 'mode', 'tempo', 'theme', 'dayChest', 'news', 'newsUp', 'newsVerb']) if (k in p && typeof p[k] !== 'string') delete p[k];
   // Chests never lock or expire (since 2.3): a chest from 2.2 with opening hours simply becomes a chest.
   if ('inv' in p) p.inv = Array.isArray(p.inv) ? p.inv.filter(c => obj(c) && typeof c.id === 'string' && ['COMMON', 'RARE', 'EPIC', 'MEGA', 'LEGEND', 'MYTHIC'].indexOf(c.tier) >= 0 && (c.status === 'READY' || c.status === 'LOCKED'))
     .map(c => { c.status = 'READY'; delete c.unlockWindowStart; delete c.unlockWindowEnd; return c }) : [];
@@ -831,6 +867,10 @@ function migrateProg(p) {
   if (p.w) for (const id in p.w) if (!obj(p.w[id])) delete p.w[id];
   if (p.days) for (const k in p.days) if (!num(p.days[k])) delete p.days[k];
   if ('advent' in p && p.advent !== null && !(obj(p.advent) && num(p.advent.y) && obj(p.advent.open))) p.advent = null;
+  // Verb-Jagd (since 2.11): a card is { s: 0–3 stars, t: last asked }; anything else is dropped and starts again.
+  if ('verbs' in p && !obj(p.verbs)) delete p.verbs;
+  if (p.verbs) for (const id in p.verbs) { const c = p.verbs[id]; if (!obj(c) || !num(c.s) || c.s < 0 || c.s > 3 || !num(c.t)) delete p.verbs[id]; else c.s = Math.round(c.s) }
+  if ('verbMiles' in p && !(Array.isArray(p.verbMiles) && p.verbMiles.every(x => typeof x === 'string'))) delete p.verbMiles;
   if (p.targets) p.targets = p.targets.filter(t => obj(t) && Array.isArray(t.ids) && typeof t.due === 'string').map(t => { if (!obj(t.base)) t.base = {}; if (!num(t.need)) t.need = 2; if ('write' in t && !num(t.write)) delete t.write; if ('baseT' in t && !obj(t.baseT)) t.baseT = {}; return t });
   if (p.quests) {      // quests: either the places of 2.3 or the day list of 2.2, anything else is drawn again
     const slotsOk = Array.isArray(p.quests.slots) && p.quests.slots.every(q => obj(q) && typeof q.id === 'string' && num(q.need) && obj(q.stat) && typeof q.done === 'string');
@@ -1080,13 +1120,14 @@ const BADGES = [
   { id: 'streak100', ic: 'military_tech', t: '100 Tage Serie', d: '100 Tage hintereinander geübt.', ok: p => p.best >= 100, pr: p => [p.best, 100] },
   { id: 'rounds500', ic: 'military_tech', t: 'Unermüdlich', d: '500 Runden gespielt.', ok: p => p.rounds >= 500, pr: p => [p.rounds, 500] },
   { id: 'xp20000', ic: 'auto_awesome', t: '20.000 XP', d: '20.000 XP gesammelt.', ok: p => p.xp >= 20000, pr: p => [p.xp, 20000] },
-  { id: 'level30', ic: 'workspace_premium', t: 'Level 30', d: 'Level 30 erreicht.', ok: (p, c) => c.level >= 30, pr: (p, c) => [c.level, 30] }
+  { id: 'level30', ic: 'workspace_premium', t: 'Level 30', d: 'Level 30 erreicht.', ok: (p, c) => c.level >= 30, pr: (p, c) => [c.level, 30] },
+  { id: 'verbs', ic: 'workspace_premium', t: 'Verb-Meister', d: 'Alle unregelmäßigen Verben als Goldkarte.', ok: (p, c) => c.verbTotal > 0 && c.verbGold >= c.verbTotal, pr: (p, c) => [c.verbGold, c.verbTotal] }
 ];
 /* Medal colour: 1 bronze (default), 2 silver, 3 gold. */
 const TIER = { rounds100: 2, perfect5: 2, combo20: 2, goal7: 2, streak7: 2, streak14: 2, learn100: 2, fach5_50: 2, mastered: 2, past100: 2, typed100: 2, extra50: 2, allrounder: 2, xp2000: 2, xp5000: 2, level10: 2, targets3: 2,
   speed: 2, quest50: 2, chest7: 2, gold15: 2,
   rounds250: 3, perfect25: 3, combo30: 3, goal30: 3, streak30: 3, learn200: 3, fach5_150: 3, masteredAll: 3, xp10000: 3, level20: 3,
-  quest200: 3, chest30: 3, coins1000: 3, outfitAll: 3, pathGold: 3, streak60: 3, streak100: 3, rounds500: 3, xp20000: 3, level30: 3 };
+  quest200: 3, chest30: 3, coins1000: 3, outfitAll: 3, pathGold: 3, streak60: 3, streak100: 3, rounds500: 3, xp20000: 3, level30: 3, verbs: 3 };
 BADGES.forEach(b => { b.g = TIER[b.id] || 1 });
 function badgeCtx() {
   const p = S.prog, units = S.units.filter(u => (u.words || []).some(w => S.byId.has(w.id)));
@@ -1095,7 +1136,7 @@ function badgeCtx() {
   return { learned: learnedCount(), fach5: S.words.filter(w => fach(w.id) >= 5).length,
     mastered: units.filter(u => (p.mastered || {})[u.id]).length,                                             // lessons that were mastered once and still exist
     masteredNow: units.filter(u => u.words.every(w => !S.byId.has(w.id) || fach(w.id) >= 4)).length,          // lessons whose words all sit right now
-    units: units.length, level: levelInfo(p.xp).n, modes: Object.keys(p.modesUsed || {}).length, nodes, gold };
+    units: units.length, level: levelInfo(p.xp).n, modes: Object.keys(p.modesUsed || {}).length, nodes, gold, verbGold: goldCount(), verbTotal: drillWords().length };
 }
 /* The locked badge the child is closest to, for the home screen nudge. */
 function nextBadge() {
@@ -1305,7 +1346,7 @@ function applicable(w, t) {
 }
 const typesFor = m => m === 'mix' ? Object.keys(MIX_W) : [m];
 const canDo = (w, m) => typesFor(m).some(t => applicable(w, t));
-const writing = t => t === 'type' || t === 'hear';      // answered on the keyboard
+const writing = t => t === 'type' || t === 'hear' || t === 'forms';      // answered on the keyboard
 /* The ladder (since 2.6). In a mixed round the kind of question follows what the child can already do with the word:
      Fach 0–1  recognise it (choose the meaning)
      Fach 2    use it with help (the gap in a sentence, or hear it and write it)
@@ -1334,8 +1375,8 @@ function ladderType(w, mayWrite) {
   return opts[0] || 'de-en';
 }
 /* Gives every word of a mixed round its kind of question. words: in the order of the round. */
-function ladderTypes(words) {
-  let left = Math.ceil(words.length * WRITE_SHARE); const types = new Map();
+function ladderTypes(words, left = Math.ceil(words.length * WRITE_SHARE)) {      // left: how many may be written
+  const types = new Map();
   for (const w of words) if (left > 0 && mustWrite(w)) { types.set(w.id, 'type'); left-- }
   for (const w of words) if (!types.has(w.id)) { const t = ladderType(w, left > 0); if (writing(t)) left--; types.set(w.id, t) }
   return types;
@@ -1444,21 +1485,230 @@ function makeQ(w, type, extra) {
   else if (type === 'type') { q.label = 'Schreib es auf Englisch.'; q.prompt = w.de; q.answer = w.en }
   // Hearing: the word is read out and its meaning shown, the child writes it. With the sound off it is still answerable.
   else if (type === 'hear') { q.label = 'Hör zu und schreib das Wort.'; q.prompt = w.de; q.answer = w.en }
+  // The kinds of the Verb-Jagd (since 2.11), for verbs with simple past and past participle.
+  else if (type === 'pp') { q.label = 'Wie heißt das Past Participle?'; q.prompt = w.en; q.showSay = true; q.hint = w.de; const a = ppAlts(w)[0]; q.answer = a; q.say = w.pp; q.options = shuffle([a].concat(ppWrong(w))) }
+  else if (type === 'pair') { q.label = 'Simple Past und Past Participle?'; q.prompt = w.en; q.showSay = true; q.hint = w.de; const o = pairOpts(w); q.answer = o.answer; q.say = w.past + '. ' + w.pp; q.options = shuffle([o.answer].concat(o.wrong)) }
+  else if (type === 'forms') { q.label = 'Schreib alle drei Formen.'; q.prompt = w.de; q.forms = [w.en, w.past, w.pp]; q.answer = [w.en, w.past, w.pp].map(x => x.replace(/\s\/\s/g, '/')).join(' – '); q.say = w.en + '. ' + w.past + '. ' + w.pp }
   return q;
 }
 function buildRound(ids, mode, n, extras) {
+  if (mode === 'verbs') return verbRound(ids, n);
   const set = new Set(ids);
   const order = new Map(S.words.map((w, i) => [w.id, i]));
-  const pool = ids.map(id => S.byId.get(id)).filter(w => w && canDo(w, mode)).sort((a, b) => order.get(a.id) - order.get(b.id));
+  let pool = ids.map(id => S.byId.get(id)).filter(w => w && canDo(w, mode)).sort((a, b) => order.get(a.id) - order.get(b.id));
+  // Verb-Jagd: in a mixed round the irregular verbs come only as verb cards, a few of ten (drillWant).
+  // A selection that fits into the round (the mistakes of a round, a station, a few words) keeps all its words: its
+  // verbs become cards, and cards of the pile only fill places that are left. A bigger selection (Weiter lernen,
+  // a lesson) gives the drill its few places. A selection of verbs alone becomes verb cards completely.
+  let dWords = [], trioMax = VERB_TRIO.mix;
+  const D = mode === 'mix' && drillOn() ? new Set(drillWords().map(w => w.id)) : null;
+  if (D) {
+    const mine = new Set(ids.filter(id => D.has(id) && S.byId.has(id)));
+    pool = pool.filter(w => !D.has(w.id));
+    if (!pool.length) trioMax = VERB_TRIO.verbs;
+    if (pool.length + mine.size <= n) {
+      dWords = drillPick(mine.size, { limit: mine });
+      const more = Math.min(drillWant(n), n - pool.length - dWords.length);
+      if (more > 0) dWords = dWords.concat(drillPick(more, { restOnly: true, gold: allGold() ? more : 0, exclude: new Set(dWords.map(w => w.id)) }));
+    } else dWords = drillPick(Math.min(n, Math.max(drillWant(n), n - pool.length)), { restOnly: pool.length > 0, gold: allGold() ? n : 0, limit: mine.size && mine.size < D.size ? mine : null });
+  }
   const k = extras ? (n >= 15 ? 3 : n >= 10 ? 2 : 1) : 0;
   const now = Date.now();
-  const ex = extras ? S.words.filter(w => !set.has(w.id) && canDo(w, mode) && isDue(w.id, now)).map(w => [w, (ws(w.id).d || 0) + Math.random() * DAY]).sort((x, y) => x[1] - y[1]).map(x => x[0]) : [];
-  const extraPick = ex.slice(0, k);
-  const main = composeRound(pool, Math.max(0, n - extraPick.length));
-  if (!main.length) return [];                 // nothing of the selection fits this exercise: no round from strangers alone
-  const items = main.map(w => [w, false]).concat(extraPick.map(w => [w, true]));
-  const round = shuffle(items), types = mode === 'mix' ? ladderTypes(round.map(x => x[0])) : null;
-  return round.map(([w, e]) => makeQ(w, types ? types.get(w.id) : mode, e));
+  const ex = extras ? S.words.filter(w => !set.has(w.id) && !(D && D.has(w.id)) && canDo(w, mode) && isDue(w.id, now)).map(w => [w, (ws(w.id).d || 0) + Math.random() * DAY]).sort((x, y) => x[1] - y[1]).map(x => x[0]) : [];
+  const extraPick = ex.slice(0, Math.max(0, Math.min(k, n - dWords.length)));
+  const main = composeRound(pool, Math.max(0, n - extraPick.length - dWords.length));
+  if (!main.length && !dWords.length) return [];                 // nothing of the selection fits this exercise: no round from strangers alone
+  const items = shuffle(main.map(w => [w, false]).concat(extraPick.map(w => [w, true])));
+  const dq = drillQs(dWords, trioMax), trios = dq.filter(q => q.type === 'forms').length;
+  // Writing stays at four of ten for the whole round: a three-form question of the drill takes a written place.
+  const types = mode === 'mix' ? ladderTypes(items.map(x => x[0]), Math.max(0, Math.ceil(n * WRITE_SHARE) - trios)) : null;
+  return shuffle(items.map(([w, e]) => makeQ(w, types ? types.get(w.id) : mode, e)).concat(dq));
+}
+
+/* ---------- irregular verbs: the Verb-Jagd (since 2.11) ----------
+   Wish of the family (05.12.2026): the 41 irregular verbs of p. 292 must "sit" (infinitive, simple past, past
+   participle, German), drilled hard for a week, mixed in all the time, but without crowding out the other words, and
+   with something that drives the child on. So they are drilled outside the Karteikasten, as cards to collect.
+   A card has three stars:
+     ★   Bronze  the meaning (choose the German or the English)
+     ★★  Silber  the forms (choose the simple past, the past participle or both together)
+     ★★★ Gold    all three forms written from memory, the German given: what a class test asks
+   A right answer lifts a card by one star at most, up to the level of its question. A wrong one takes away what the
+   question tested (three forms wrong: no gold; the forms chosen wrong: back to Bronze). A question that comes again
+   in the same round after a mistake lifts nothing: the answer was just shown.
+   Cards are worked on in a small pile (VERB_PILE, in book order), so the first gold cards come within a few rounds; a
+   gold card comes back for a check, a day later at the earliest. The Karteikasten still sees every answer (grade()),
+   but the drill decides when a verb is asked: in a mixed round the verbs come only through the drill, VERB_MIX of ten,
+   so they never crowd a round. prog.verbs = { id: { s: stars, t: last asked } }; a verb that already sits (Fach 4 or 5)
+   starts with its first star. Nothing runs by the clock: a card only changes when it is asked. Gold cards in steps
+   pay a chest (VERB_MILES), all of them the skin Frostflügel. */
+const VERB_UNIT = 'irregular-verbs';
+const VERB_PILE = 8;                     // cards worked on at the same time
+const VERB_MIX = 3;                      // verb questions in a mixed round of ten while a card is not gold yet
+const VERB_TRIO = { mix: 2, verbs: 4 };  // three-form questions at most per round: they take a while to type on a phone
+const VERB_SOON = 10 * 60000;            // a card asked this recently waits, if another one can come
+const VERB_GOLD_REST = 20 * 3600000;     // a gold card comes back for a check after this
+const VERB_MILES = [{ at: 5, chest: 'RARE' }, { at: 10, chest: 'RARE' }, { at: 20, chest: 'EPIC' }, { at: 30, chest: 'EPIC' }, { at: 0, chest: 'MEGA', skin: 'fn-eisdrache' }];   // at 0: every card
+const VERB_TYPES = [{ 'en-de': 1, 'de-en': 1 }, { pair: 3, pp: 2, past: 1 }, { forms: 1 }, { forms: 2, pair: 2, pp: 1, 'de-en': 1, 'en-de': 1 }];
+const VERB_LVL = { 'en-de': 1, 'de-en': 1, past: 2, pp: 2, pair: 2, forms: 3 };
+const VC_NAME = ['Neu', 'Bronze', 'Silber', 'Gold'];
+const VC_NEXT = ['Für den ersten Stern: wissen, was das Verb heißt.', 'Für den zweiten Stern: die Formen erkennen.', 'Für Gold: alle drei Formen selbst schreiben.', 'Gold! Die Karte kommt ab und zu zur Probe wieder.'];
+const drillWords = () => S.words.filter(w => w.unit === VERB_UNIT && w.past && w.pp);
+const drillOn = () => S.prog.verbDrill !== false && drillWords().length > 0;
+function vcard(id) { const c = (S.prog.verbs || {})[id]; return c || { s: fach(id) >= 4 ? 1 : 0, t: 0 } }
+const vstars = id => vcard(id).s;
+const goldCount = () => drillWords().filter(w => vstars(w.id) >= 3).length;
+const allGold = () => { const d = drillWords(); return d.length > 0 && d.every(w => vstars(w.id) >= 3) };
+const starTxt = s => '★'.repeat(s) + '☆'.repeat(3 - s);
+const verbBareEn = w => String(w.en).replace(/^to\s+/i, '');
+/* How many verb questions a mixed round of n gets. All gold: one check, if a card has rested long enough. */
+function drillWant(n) {
+  if (!drillOn()) return 0;
+  if (allGold()) return drillWords().some(w => Date.now() - vcard(w.id).t >= VERB_GOLD_REST) ? 1 : 0;
+  return Math.max(1, Math.round(n * VERB_MIX / 10));
+}
+/* The cards for the next k verb questions. limit: only these ids (a selection of verbs, the mistakes of a round).
+   exclude: not these. gold: places kept for gold cards that are due a check. restOnly: no gold card that was asked
+   within the rest time. */
+function drillPick(k, o = {}) {
+  if (k <= 0) return [];
+  const now = Date.now(), lim = o.limit && o.limit.size ? o.limit : null, ex = o.exclude || new Set();
+  const all = drillWords().filter(w => (!lim || lim.has(w.id)) && !ex.has(w.id));
+  const age = l => l.map(w => [w, vcard(w.id).t + Math.random() * 60000]).sort((a, b) => a[1] - b[1]).map(x => x[0]);
+  const open = all.filter(w => vstars(w.id) < 3), pile = open.slice(0, VERB_PILE), later = open.slice(VERB_PILE);
+  const golds = all.filter(w => vstars(w.id) >= 3), goldDue = age(golds.filter(w => now - vcard(w.id).t >= VERB_GOLD_REST));
+  const out = [], take = (l, max = k) => { for (const w of l) { if (out.length >= max) return; if (out.indexOf(w) < 0) out.push(w) } };
+  take(goldDue, Math.min(k, o.gold || 0));
+  take(age(pile.filter(w => now - vcard(w.id).t >= VERB_SOON))); take(age(pile)); take(age(later));
+  take(goldDue);
+  if (!o.restOnly) take(age(golds));
+  return out;
+}
+function verbType(w, trio) {
+  const s = vstars(w.id); let t = VERB_TYPES[s];
+  if (!trio && t.forms) { const u = Object.assign({}, t); delete u.forms; t = Object.keys(u).length ? u : { pair: 2, pp: 1 } }
+  const ks = Object.keys(t); let r = Math.random() * ks.reduce((a, k) => a + t[k], 0);
+  for (const k of ks) { r -= t[k]; if (r <= 0) return k }
+  return ks[0];
+}
+/* Questions for the chosen cards. Silver cards get the three-form places first: for them it is the only way up. */
+function drillQs(words, trioMax) {
+  let trio = trioMax; const types = new Map();
+  for (const w of words.slice().sort((a, b) => (vstars(b.id) === 2) - (vstars(a.id) === 2))) { const t = verbType(w, trio > 0); if (t === 'forms') trio--; types.set(w.id, t) }
+  return words.map(w => { const t = types.get(w.id), q = makeQ(w, t, false); q.drill = true; q.lvl = VERB_LVL[t]; return q });
+}
+/* A round of the Verb-Jagd itself: only verbs, two of them gold cards due a check. ids: only these verbs (mistakes). */
+function verbRound(ids, n) {
+  const lim = new Set(ids || []), words = drillPick(n, { gold: allGold() ? n : 2, limit: lim });
+  return shuffle(drillQs(words, VERB_TRIO.verbs));
+}
+function verbAnswer(q, ok) {
+  const p = S.prog; p.verbs = p.verbs || {};
+  const c = Object.assign({}, vcard(q.wid)), from = c.s;
+  c.s = ok ? (q.retry ? c.s : Math.max(c.s, Math.min(q.lvl, c.s + 1))) : Math.min(c.s, q.lvl - 1);
+  c.t = Date.now(); p.verbs[q.wid] = c;
+  return { id: q.wid, from, to: c.s };
+}
+/* The next step of the collection and what it brings; null when every step is paid. */
+function nextVerbMile() {
+  const total = drillWords().length, paid = new Set(S.prog.verbMiles || []);
+  for (const m of VERB_MILES) {
+    const at = m.at || total, key = m.at ? String(m.at) : 'all';
+    if (paid.has(key) || (m.at && m.at >= total)) continue;
+    const skin = m.skin && winterOn() && !ownsLook(m.skin);
+    return { at, key, what: skin ? 'der Skin ' + lookName(m.skin) + ' und eine ' + CHEST[m.chest].t : 'eine ' + CHEST[m.chest].t + (m.skin ? ' und eine ' + CHEST.LEGEND.t : '') };
+  }
+  return null;
+}
+/* Pays every step that is reached. won: the chests of the round. Each step pays once, also if a card loses its gold later. */
+function payVerbMiles(won) {
+  const p = S.prog, g = goldCount(), total = drillWords().length, paid = new Set(p.verbMiles || []), got = [];
+  if (!total) return got;
+  for (const m of VERB_MILES) {
+    const at = m.at || total, key = m.at ? String(m.at) : 'all';
+    if (paid.has(key) || (m.at && m.at >= total) || g < at) continue;
+    paid.add(key); const r = { at, all: !m.at, chest: m.chest, skin: '' };
+    won.push(addChest(m.chest, 'VERBS'));
+    if (m.skin) { if (winterOn() && !ownsLook(m.skin)) { giveLook(m.skin); r.skin = m.skin } else { won.push(addChest('LEGEND', 'VERBS')); r.extra = 'LEGEND' } }
+    got.push(r);
+  }
+  p.verbMiles = Array.from(paid);
+  return got;
+}
+
+/* The forms of a verb for the questions: the base word, the words after it (blow UP) and both forms without them. */
+const ppAlts = w => String(w.pp || '').split(/\s\/\s/).map(x => x.trim()).filter(Boolean);
+function vparts(w) {
+  const words = String(w.en).replace(/\([^)]*\)/g, ' ').trim().replace(/^to\s+/i, '').split(/\s+/), v = words[0].toLowerCase(), tail = words.slice(1).join(' ');
+  const strip = s => tail && s.endsWith(' ' + tail) ? s.slice(0, -tail.length - 1) : s;
+  return { v, tail, T: s => tail ? s + ' ' + tail : s, past: pastAlts(w).map(strip), pp: ppAlts(w).map(strip) };
+}
+/* Wrong past participles: the simple past (went for gone), -en on the wrong stem (choosen), a regular form (goed). */
+function ppWrong(w) {
+  const { v, T, past, pp } = vparts(w), reg = REG_ALSO.has(v) ? '' : regPast(v), p0 = past[0];
+  const en = /e$/.test(v) ? v + 'n' : v + 'en', pen = /e$/.test(p0) ? p0 + 'n' : p0 + 'en';
+  const seen = new Set(pp.map(nk)), out = [];
+  for (const c of [p0, en].concat(shuffle([reg, pen, v, ingF(v)]))) { if (!c || seen.has(nk(c))) continue; seen.add(nk(c)); out.push(T(c)) }
+  return out.slice(0, 3);
+}
+/* Simple past and past participle together, as in the book's table: "chose – chosen". */
+function pairOpts(w) {
+  const { v, T, past, pp } = vparts(w), P = T(past.join('/')), PP = T(pp.join('/')), p0 = T(past[0]), pp0 = T(pp[0]);
+  const reg = REG_ALSO.has(v) ? T(v + 'ed') : T(regPast(v)), en = T(/e$/.test(v) ? v + 'n' : v + 'en'), pen = T(/e$/.test(past[0]) ? past[0] + 'n' : past[0] + 'en');
+  const pair = (a, b) => a + ' – ' + b, answer = pair(P, PP), seen = new Set([nk(answer)]), out = [];
+  const first = shuffle([pair(pp0, p0), pair(p0, en), pair(reg, reg), pair(p0, p0)]), rest = shuffle([pair(T(v), pp0), pair(p0, pen), pair(reg, pp0), pair(p0, reg), pair(T(ingF(v)), pp0)]);
+  for (const c of first.concat(rest)) { if (seen.has(nk(c))) continue; seen.add(nk(c)); out.push(c) }
+  return { answer, wrong: out.slice(0, 3) };
+}
+/* A written verb form is checked strictly: "choosen" is the very mistake to find, not a slip of the finger.
+   "was/were", "burnt, burned" or just one of two right forms all count. */
+function checkForm(input, target) {
+  const vs = variants(target), parts = String(input || '').split(/\s*[\/,;]\s*|\s+or\s+/).map(x => normAns(x, false)).filter(Boolean);
+  return parts.length > 0 && parts.every(x => vs.indexOf(x) >= 0);
+}
+function answerForms() {
+  const Q = S.quiz; if (!Q || Q.answered) return;
+  const q = Q.list[Q.i], vals = [0, 1, 2].map(i => { const el = document.getElementById('f' + i); return String((el && el.value) || (Array.isArray(Q.typed) && Q.typed[i]) || '').trim() });
+  if (vals.every(v => !v)) { Q.typeErr = 'Schreib zuerst die drei Formen.'; render(); focusType(); return }
+  Q.typed = vals; Q.formsOk = vals.map((v, i) => checkForm(v, q.forms[i]));
+  settle(Q.formsOk.every(Boolean), false);
+}
+
+/* ---------- views of the Verb-Jagd ---------- */
+function vcardHtml(id, s, i = 0, tap = true) {
+  const w = S.byId.get(id); if (!w) return ''; if (s === undefined) s = vstars(id);
+  const inner = `<b>${esc(verbBareEn(w))}</b><span class="vst" aria-hidden="true">${starTxt(s)}</span>`;
+  return tap ? `<button class="vc s${s}" style="--i:${i}" data-act="verb-card" data-id="${esc(id)}" aria-label="${esc(w.en)}, ${VC_NAME[s]}">${inner}</button>`
+    : `<div class="vc s${s}" style="--i:${i}" role="img" aria-label="${esc(w.en)}, ${VC_NAME[s]}">${inner}</div>`;
+}
+function verbHomeCard() {
+  if (!drillOn()) return '';
+  const total = drillWords().length, g = goldCount(), nx = nextVerbMile();
+  return `<button class="verb-home hue-violet" data-act="verbs-go"><span class="ic">${art('crown')}</span><span class="grow"><b>Verb-Jagd</b><small>${g} von ${total} Karten in Gold${nx ? ' · Belohnung bei ' + nx.at : ''}</small><span class="vbar"><span style="width:${(g / total * 100).toFixed(1)}%"></span></span></span>${icon('arrow_forward')}</button>`;
+}
+function viewVerbs() {
+  const words = drillWords(), total = words.length, g = goldCount(), nx = nextVerbMile();
+  return `
+  <div class="sub-h"><button class="iconbtn plain" data-act="nav" data-v="home" aria-label="Zurück zum Start">${icon('arrow_back')}</button><h2>Verb-Jagd</h2><span class="pill pill-gold">${g} von ${total} Gold</span></div>
+  <section class="card stack verb-top">
+    <p>Jedes unregelmäßige Verb ist eine Karte. Sammle alle in Gold!</p>
+    <div class="vlegend"><span><i class="vc s1 mini">★</i>Bedeutung</span><span><i class="vc s2 mini">★★</i>Formen erkennen</span><span><i class="vc s3 mini">★★★</i>alle drei Formen schreiben</span></div>
+    <div class="meter"><div class="meter-h"><b>Gold</b><span>${g} / ${total}</span></div><div class="bar gold"><span style="width:${(g / Math.max(1, total) * 100).toFixed(1)}%"></span></div></div>
+    <p class="small muted">${nx ? 'Bei ' + nx.at + ' Goldkarten gibt es ' + esc(nx.what) + '.' : 'Alle Belohnungen eingesammelt. Die Karten kommen ab und zu zur Probe wieder.'}</p>
+    <button class="btn btn-primary btn-xl wide" data-act="verbs-hunt">${icon('play_arrow', 'fill')}Verb-Jagd starten</button>
+    <p class="small muted" style="text-align:center">10 Fragen, nur Verben. Außerdem kommen in jeder gemischten Runde ein paar Verben vor.</p>
+  </section>
+  <div class="vgrid">${words.map((w, i) => vcardHtml(w.id, undefined, i)).join('')}</div>`;
+}
+function viewVerbSheet(s) {
+  const w = S.byId.get(s.id); if (!w) return '';
+  const st = vstars(w.id), rows = [['Infinitive', w.en], ['Simple past', w.past], ['Past participle', w.pp]];
+  return `<div class="overlay bottom" data-act="sheet-close"><div class="bsheet" role="dialog" aria-modal="true" aria-labelledby="shT" data-act="noop">
+    <div class="vc s${st} big" role="img" aria-label="${VC_NAME[st]}"><b>${esc(verbBareEn(w))}</b><span class="vst" aria-hidden="true">${starTxt(st)}</span></div>
+    <h2 id="shT">${esc(w.de)}</h2>
+    <div class="vforms">${rows.map(([l, t]) => `<div><small>${l}</small><b class="selectable">${esc(t)}</b><button class="iconbtn sm" data-act="say" data-t="${esc(t)}" aria-label="${esc(t)} vorlesen">${icon('volume_up')}</button></div>`).join('')}</div>
+    <p class="small muted">${VC_NEXT[st]}</p>
+    <button class="btn btn-primary wide" data-act="sheet-close" id="sheetOk">Okay</button></div></div>`;
 }
 
 /* ---------- typed answers ---------- */
@@ -1506,7 +1756,7 @@ function startRound(ids, mode, n, opts = {}) {
   if (!list.length) { toast('Für diese Abfrage passen keine Wörter aus deiner Auswahl.', 'info'); return }
   S.quiz = { mode, list, i: 0, answered: false, chosen: null, combo: 0, bestCombo: 0, right: 0, wrong: 0, xp: 0, promoted: 0,
     mistakes: new Map(), requeued: new Set(), typed: '', typeErr: '', comboBonus: 0, settled: 0, xpStart: S.prog.xp, t0: Date.now(),
-    coins: 0, goalHit: false, qDone: [], qChest: false, chests: [], boostXP: 0, mult: xpMult() };      // mult: the booster of this round
+    coins: 0, goalHit: false, qDone: [], qChest: false, chests: [], boostXP: 0, mult: xpMult(), cards: new Map() };      // mult: the booster of this round
   S.result = null; S.openNode = null; S.sheet = null;
   if (list[0].type === 'hear') say(list[0].say);      // inside the tap that started the round, or iOS stays silent
   transit(() => { S.view = 'quiz'; S.confirm = null; fx('q'); render(); window.scrollTo(0, 0) }, 'up');
@@ -1519,28 +1769,32 @@ function answerMC(idx) {
 }
 function answerTyped() {
   const Q = S.quiz; if (!Q || Q.answered) return;
+  if (Q.list[Q.i].type === 'forms') return answerForms();
   const inp = document.getElementById('typeIn'); const val = (inp && inp.value || '').trim();
   if (!val) { Q.typeErr = 'Schreib zuerst eine Antwort.'; render(); focusType(); return }
   Q.typed = val; const r = checkTyped(val, Q.list[Q.i].answer); settle(r.ok, r.almost);
 }
-function focusType() { const i = document.getElementById('typeIn'); if (i) i.focus() }
+function focusType() { const i = document.getElementById('typeIn') || document.getElementById('f0'); if (i) i.focus() }
 function settle(ok, almost) {
   const Q = S.quiz, q = Q.list[Q.i], w = S.byId.get(q.wid);
   Q.answered = true; Q.lastOk = ok; Q.almost = almost; Q.typeErr = '';
-  Q.held = ok && gateHolds(q.wid, q.type === 'type');      // right, but the word waits in Fach 3 until it is written
-  if (grade(q.wid, ok, ok && q.type === 'type')) { Q.promoted++; track('up'); if (fach(q.wid) === 4) Q.settled++ }
+  const wrote = q.type === 'type' || q.type === 'forms';    // written from memory
+  Q.held = ok && !q.drill && gateHolds(q.wid, wrote);      // right, but the word waits in Fach 3 until it is written
+  Q.vc = null;
+  if (q.drill) { const v = verbAnswer(q, ok), cards = Q.cards = Q.cards || new Map(), m = cards.get(v.id); Q.vc = v; cards.set(v.id, { id: v.id, from: m ? m.from : v.from, to: v.to }) }
+  if (grade(q.wid, ok, ok && wrote)) { Q.promoted++; track('up'); if (fach(q.wid) === 4) Q.settled++ }
   let gain = 0;
   if (ok) {
     Q.combo++; Q.bestCombo = Math.max(Q.bestCombo, Q.combo); Q.right++;
     track('right'); track('combo', Q.combo); if (ws(q.wid) && ws(q.wid).r === 1) track('fresh');      // first right answer ever = a new word learned
     // 3 for a chosen answer, 4 for hearing and writing, 6 for writing from memory. Since 2.6 mixed rounds ask for
     // writing; it takes several times as long as a tap and is what a class test wants, so it pays double (was 4).
-    gain = q.type === 'type' ? 6 : q.type === 'hear' ? 4 : 3;
+    gain = q.type === 'type' || q.type === 'forms' ? 6 : q.type === 'hear' ? 4 : 3;
     if (q.extra) { gain += 1; S.prog.extraRight++ }
     const milestone = Q.combo >= 5 && Q.combo % 5 === 0;
     if (milestone) { gain += 2; Q.comboBonus += 2 }
     if (writing(q.type)) { S.prog.typedRight++; track('typed') }
-    if (q.type === 'past') { S.prog.pastRight++; track('past') }
+    if (q.type === 'past' || q.type === 'pair' || q.type === 'forms') { S.prog.pastRight++; track('past') }      // pair and forms hold the simple past too
     Q.praise = milestone ? Q.combo + 'er-Combo!' : (almost ? 'Fast perfekt!' : pick(PRAISE));
     if (milestone) SFX.combo(); else SFX.ok(Q.combo);
     haptic('ok'); if (Q.combo >= 3) fx('combo');
@@ -1548,7 +1802,7 @@ function settle(ok, almost) {
     Q.combo = 0; Q.wrong++; Q.mistakes.set(q.wid, q); Q.praise = pick(OOPS); Q.again = false;
     // A missed word comes back once, three questions later. Near the end it would follow at once and count
     // as known without being known, so it is left for "Fehler nochmal üben" instead.
-    if (!Q.requeued.has(q.wid) && w && Q.list.length - Q.i - 1 >= 2) { Q.requeued.add(q.wid); Q.list.splice(Math.min(Q.list.length, Q.i + 3), 0, makeQ(w, q.type, q.extra)); Q.again = true }
+    if (!Q.requeued.has(q.wid) && w && Q.list.length - Q.i - 1 >= 2) { Q.requeued.add(q.wid); Q.list.splice(Math.min(Q.list.length, Q.i + 3), 0, Object.assign(makeQ(w, q.type, q.extra), q.drill ? { drill: true, lvl: q.lvl, retry: true } : {})); Q.again = true }
     SFX.bad(); haptic('bad');
   }
   const plus = gain ? boosted(gain, Q.mult || 1) : 0;         // the booster of this round multiplies the XP of the answer
@@ -1567,7 +1821,7 @@ function settle(ok, almost) {
 }
 function nextQ() {
   const Q = S.quiz; if (!Q || !Q.answered) return;
-  Q.i++; Q.answered = false; Q.chosen = null; Q.typed = ''; Q.typeErr = ''; Q.almost = false;
+  Q.i++; Q.answered = false; Q.chosen = null; Q.typed = ''; Q.typeErr = ''; Q.almost = false; Q.formsOk = null; Q.vc = null;
   if (Q.i >= Q.list.length) return finish(false);
   fx('q'); render(); window.scrollTo(0, 0);
   if (Q.list[Q.i].type === 'hear') say(Q.list[Q.i].say);
@@ -1597,7 +1851,7 @@ function finish(quit) {
       const now = new Date(), h = now.getHours();
       if (h >= 5 && h < 12) p.earlyRounds = (p.earlyRounds || 0) + 1;
       if (now.getDay() === 0 || now.getDay() === 6) p.weekendRounds = (p.weekendRounds || 0) + 1;
-      p.modesUsed = p.modesUsed || {}; p.modesUsed[Q.mode] = true;
+      if (MODES.some(m => m.id === Q.mode)) { p.modesUsed = p.modesUsed || {}; p.modesUsed[Q.mode] = true }      // the Verb-Jagd is no mode of the Allrounder
     }
     if (Q.settled) { bonus += 2 * Q.settled; extras.push([Q.settled + (Q.settled === 1 ? ' Wort sitzt jetzt' : ' Wörter sitzen jetzt'), 2 * Q.settled]) }
   }
@@ -1616,6 +1870,7 @@ function finish(quit) {
   const lvOld = p.lvl || levelInfo(Q.xpStart || 0).n, lvNow = levelInfo(p.xp), levelUp = lvNow.n > lvOld ? lvNow : null;
   const levelCoins = levelUp ? 20 * (lvNow.n - lvOld) : 0; coin(levelCoins); p.lvl = Math.max(lvOld, lvNow.n);
   for (let i = lvOld; i < lvNow.n; i++) won.push(addChest('RARE', 'LEVEL_UP'));
+  const cardUps = Array.from((Q.cards || new Map()).values()).filter(c => c.to > c.from), verbMiles = payVerbMiles(won);
   const targetsDone = checkTargets();
   const quests = checkQuests(); coinSum += Q.coins || 0; quests.chests.forEach(c => won.push(c));
   quests.done = (Q.qDone || []).concat(quests.done); quests.chest = quests.chest || !!Q.qChest;
@@ -1623,7 +1878,7 @@ function finish(quit) {
   persist(); updateBadge();
   S.quiz = null; S.confirm = null;
   // Leaving early goes back to the start screen, unless something was earned that deserves its screen.
-  if (quit && !(levelUp || fresh.length || mastered.length || targetsDone.length || quests.done.length || quests.chest || won.length)) {
+  if (quit && !(levelUp || verbMiles.length || fresh.length || mastered.length || targetsDone.length || quests.done.length || quests.chest || won.length)) {
     go('home', 'down');
     if (answered) setTimeout(() => toast('Runde beendet. ' + (Q.xp + bonus) + ' XP gesammelt' + (coinSum ? ' und ' + coinSum + ' Münzen.' : '.'), 'bolt'), 350);
     if (levelUp) setTimeout(() => { toast('Level ' + levelUp.n + ': ' + levelUp.name + '!', 'trending_up'); SFX.level() }, 3700);
@@ -1632,12 +1887,13 @@ function finish(quit) {
   const steps = ['sum'];
   if (st.up) steps.push('streak');
   if (levelUp) steps.push('level');
+  if (cardUps.length || verbMiles.length) steps.push('cards');
   if (quests.done.length || quests.chest) steps.push('quests');
   if (won.length) steps.push('chests');
   if (fresh.length) steps.push('badges');
   if (Q.mistakes.size) steps.push('review');
   S.result = { right: Q.right, wrong: Q.wrong, xp: Q.xp + bonus, extras, perfect, secs, best: Q.bestCombo, promoted: Q.promoted, mode: Q.mode, coinSum,
-    saved: st.saved, goalHit, fresh, targetsDone, levelUp, levelCoins, mastered, quests, chests: won, mistakes: Array.from(Q.mistakes.values()), steps, step: 0 };
+    saved: st.saved, goalHit, fresh, targetsDone, cards: cardUps, verbMiles, levelUp, levelCoins, mastered, quests, chests: won, mistakes: Array.from(Q.mistakes.values()), steps, step: 0 };
   transit(() => { S.view = 'result'; fx('res'); render(); window.scrollTo(0, 0) }, 'up');
   SFX.win(); haptic('win');
   if (answered && (Q.right / answered >= .8 || goalHit || targetsDone.length || mastered.length)) setTimeout(confetti, 250);
@@ -2086,7 +2342,7 @@ const CHEST = {
    chances it was 9 and 11, half of all skins in three months. One single run had shown 4 and misled: these numbers
    need many runs, the dice inside a round are not fixed. */
 const chestSkins = maxTier => winterOn() ? OUTFITS.filter(o => o.tier <= maxTier && !ownsLook(o.id)) : [];      // skins in chests come with the winter line
-const CHEST_SOURCE = { DAILY_QUEST: 'Quest', DAILY: 'Heute geübt', PATH_MILESTONE: 'Lernpfad', LEVEL_UP: 'Neues Level', STREAK: 'Serie', ADVENT: 'Adventskalender', EARLY_BIRD: 'Frühaufsteher', NIGHT_OWL: 'Nachteule' };
+const CHEST_SOURCE = { DAILY_QUEST: 'Quest', DAILY: 'Heute geübt', PATH_MILESTONE: 'Lernpfad', LEVEL_UP: 'Neues Level', STREAK: 'Serie', ADVENT: 'Adventskalender', VERBS: 'Verb-Jagd', EARLY_BIRD: 'Frühaufsteher', NIGHT_OWL: 'Nachteule' };
 const FREEZE_MAX = 2, FREEZE_FULL_COINS = 12, ROUNDS_PER_CHEST = 5;
 /* Opening a chest (since 2.9, wish of the children): a chest has three attempts. Every tap is one attempt to lift
    it one tier. If the attempt works, the chest is one tier better and has three attempts again; if all three fail, it
@@ -2408,13 +2664,20 @@ function findNode(id) { for (const x of allNodes()) for (const n of x.nodes) if 
 /* What "Weiter lernen" starts: open learning-target words first, otherwise a mix over everything
    (composeRound: at most half due words, then new words in book order). */
 function smartPlan() {
-  const open = openTargetIds(), n = S.prog.len;
-  if (open.length) return { ids: open, label: Math.min(n, open.length) + ' Fragen aus deinem Lernziel' };
-  const now = Date.now(), due = S.words.filter(w => isDue(w.id, now)).length, fresh = S.words.filter(w => !fach(w.id)).length;
-  const climbing = S.words.filter(w => fach(w.id) <= 3 && isDue(w.id, now)).length;
-  const a = Math.min(due, dueSlots(climbing, n)), b = Math.min(fresh, n - a), parts = [];
+  const open = openTargetIds(), n = S.prog.len, dk = drillWant(n);
+  if (open.length) {
+    const D = drillOn() ? new Set(drillWords().map(w => w.id)) : new Set(), own = open.filter(id => !D.has(id)).length, cards = open.length - own;
+    const t = own + cards <= n ? cards + Math.max(0, Math.min(dk, n - own - cards)) : Math.max(dk, n - own), k = Math.min(n, t), q = Math.min(own, n - k);
+    return { ids: open, label: (q ? q + ' Fragen aus deinem Lernziel' : '') + (q && k ? ' + ' : '') + (k ? k + (k === 1 ? ' Verb-Karte' : ' Verb-Karten') : '') };
+  }
+  // The verbs of the Verb-Jagd come as cards, not from the Karteikasten (see buildRound).
+  const D = dk || drillOn() ? new Set(drillWords().map(w => w.id)) : null, words = D ? S.words.filter(w => !D.has(w.id)) : S.words, m = n - dk;
+  const now = Date.now(), due = words.filter(w => isDue(w.id, now)).length, fresh = words.filter(w => !fach(w.id)).length;
+  const climbing = words.filter(w => fach(w.id) <= 3 && isDue(w.id, now)).length;
+  const a = Math.min(due, dueSlots(climbing, m)), b = Math.min(fresh, m - a), parts = [];
   if (a) parts.push(a + (a === 1 ? ' Wiederholung' : ' Wiederholungen'));
   if (b) parts.push(b + (b === 1 ? ' neues Wort' : ' neue Wörter'));
+  if (dk) parts.push(dk + (dk === 1 ? ' Verb-Karte' : ' Verb-Karten'));
   return { ids: S.words.map(w => w.id), label: parts.length ? parts.join(' + ') : n + ' Fragen, bunt gemischt' };
 }
 
@@ -2516,7 +2779,7 @@ function checkUpdate() {
 }
 
 /* ---------- views: frame and shared parts ---------- */
-const TABS = ['home', 'practice', 'vocab', 'awards', 'settings', 'shop', 'advent'];
+const TABS = ['home', 'practice', 'vocab', 'awards', 'settings', 'shop', 'advent', 'verbs'];
 const FREEZE_COST = 40;
 function topbar() {
   const p = S.prog, st = streakInfo();
@@ -2529,7 +2792,7 @@ function topbar() {
     </div></div>${boostBar()}</header>`;
 }
 function navbar() {
-  const cur = S.view === 'settings' || S.view === 'shop' ? 'awards' : S.view === 'advent' ? 'home' : S.view;
+  const cur = S.view === 'settings' || S.view === 'shop' ? 'awards' : S.view === 'advent' || S.view === 'verbs' ? 'home' : S.view;
   const items = [['home', 'home', 'Start'], ['practice', 'school', 'Üben'], ['vocab', 'menu_book', 'Vokabeln'], ['awards', 'emoji_events', 'Erfolge']];
   return `<nav class="nav" aria-label="Hauptnavigation"><div class="nav-in">${items.map(([v, ic, t]) =>
     `<button data-act="nav" data-v="${v}" ${cur === v ? 'aria-current="page"' : ''}><span class="nic">${icon(ic, cur === v ? 'fill' : '')}</span><span>${t}</span></button>`).join('')}</div></nav>`;
@@ -2581,7 +2844,7 @@ function viewHome() {
     <button class="btn btn-primary btn-xl wide" data-act="continue">${icon('play_arrow', 'fill')}Weiter lernen</button>
     <div class="hero-sub">${esc(plan.label)}</div>
   </section>
-  ${upd}${installCard()}${adventCard()}${chestBar()}${tcards}${todayCard()}${questCard()}${review}${pathHtml()}`;
+  ${upd}${installCard()}${adventCard()}${verbHomeCard()}${chestBar()}${tcards}${todayCard()}${questCard()}${review}${pathHtml()}`;
 }
 function todayCard() {
   const p = S.prog, x = xpToday(), pct = Math.min(1, x / p.goal), lv = levelInfo(p.xp);
@@ -2869,6 +3132,7 @@ function viewSettings() {
     ${sw('sound', 'Soundeffekte', 'Töne bei richtig, falsch und Erfolgen')}
     ${sw('speak', 'Vorlesen', 'Das englische Wort nach jeder Antwort hören.' + (IOS ? ' Am iPhone bleibt die Stimme stumm, wenn der Stummschalter an ist. Die Töne laufen trotzdem.' : ''))}
     ${sw('haptics', 'Vibration', 'Ein kleines Tippen bei jeder Antwort.' + (IOS ? ' Am iPhone ab iOS 18.' : ''))}
+    ${drillWords().length ? sw('verbDrill', 'Verb-Jagd in jeder Runde', 'Unregelmäßige Verben kommen in jede gemischte Runde, ein paar von zehn Fragen.') : ''}
     ${sw('motion', 'Bit bewegt sich', 'Bit schwebt auf dem Start, im Shop und nach einer Runde. Schalte es aus, wenn es dich ablenkt.')}
     <div class="setting"><div class="grow"><b>Ton testen</b><div class="small muted">${IOS ? 'Nichts zu hören? Lautstärke hochdrehen und den Stummschalter an der Seite ausschalten.' : 'Nichts zu hören? Dreh die Lautstärke hoch.'}</div></div><button class="btn btn-soft btn-sm" data-act="sound-test">${icon('volume_up')}Test</button></div>
   </section>
@@ -2892,6 +3156,8 @@ function viewQuiz() {
   const prog = (Q.i + (Q.answered ? 1 : 0)) / Q.list.length;
   const mood = !Q.answered ? 'think' : Q.lastOk ? 'cheer' : 'oops';
   const extraTag = q.extra ? `<span class="pill pill-gold" style="align-self:flex-start">${icon('autorenew')}Wiederholung · ${esc(q.unitTitle)}</span>` : '';
+  const vs = q.drill ? vstars(q.wid) : 0;
+  const verbTag = q.drill ? `<span class="pill pill-verb" style="align-self:flex-start">${art('crown')}Verb-Jagd · <span aria-label="${VC_NAME[vs]}">${starTxt(vs)}</span></span>` : '';
   let ask;
   if (q.type === 'hear') {
     ask = `<button class="btn btn-soft btn-xl hear" data-act="say" data-t="${esc(q.say)}">${icon('volume_up')}Anhören</button><span class="hint">${icon('translate')}${esc(q.prompt)}</span>`;
@@ -2902,7 +3168,12 @@ function viewQuiz() {
       ${q.showSay && w.ipa ? `<span class="ipa">${esc(w.ipa)}</span>` : ''}${q.hint ? `<span class="hint">${icon('translate')}${esc(q.hint)}</span>` : ''}`;
   }
   let answers;
-  if (writing(q.type)) {
+  if (q.type === 'forms') {
+    const T = Array.isArray(Q.typed) ? Q.typed : ['', '', ''], R = Q.formsOk || [], lab = ['Infinitive', 'Simple past', 'Past participle'];
+    answers = `<div class="typebox trio">${lab.map((l, i) => `<label class="trio-f"><span>${l}</span><input id="f${i}" class="${Q.answered ? (R[i] ? 'ok' : 'no') + fxc('ans', ' fx') : ''}" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="${i < 2 ? 'next' : 'done'}" value="${esc(T[i] || '')}" ${Q.answered ? 'readonly' : ''} data-in="ftyping" data-k="${i}"></label>`).join('')}
+      ${Q.typeErr ? `<div class="err" role="alert">${esc(Q.typeErr)}</div>` : ''}
+      ${Q.answered ? '' : `<button class="btn btn-primary btn-xl wide" data-act="type-check">Prüfen</button><button class="link" data-act="type-skip">Weiß ich nicht</button>`}</div>`;
+  } else if (writing(q.type)) {
     const st = Q.answered ? (Q.lastOk ? 'ok' : 'no') : '';
     answers = `<div class="typebox"><input id="typeIn" class="${st}${Q.answered ? fxc('ans', 'fx') : ''}" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="${q.type === 'hear' ? 'Schreib, was du hörst' : 'Auf Englisch schreiben'}" value="${esc(Q.typed)}" ${Q.answered ? 'readonly' : ''} aria-label="Antwort auf Englisch" data-in="typing">
       ${Q.typeErr ? `<div class="err" role="alert">${esc(Q.typeErr)}</div>` : ''}
@@ -2915,13 +3186,16 @@ function viewQuiz() {
   }
   let sheet = '';
   if (Q.answered) {
-    const ok = Q.lastOk, sayT = q.type === 'past' ? w.past : w.en;
-    const wcard = `<div class="wcard"><div class="grow"><b>${esc(w.en)}</b>${q.type === 'past' ? ` → <b>${esc(w.past)}</b>` : ''}${w.ipa ? ` <span class="ipa">${esc(w.ipa)}</span>` : ''}<div class="de">${esc(w.de)}</div>${w.ex ? `<div class="ex">${esc(w.ex)}</div>` : ''}${w.pos === 'phrase' && w.note ? `<div class="ex">${esc(w.note)}</div>` : ''}</div><button class="iconbtn sm" data-act="say" data-t="${esc(sayT)}" aria-label="Vorlesen">${icon('volume_up')}</button></div>`;
+    const ok = Q.lastOk, sayT = q.type === 'past' ? w.past : q.type === 'pp' ? w.pp : q.type === 'pair' || q.type === 'forms' ? q.say : w.en;
+    const vf = q.drill && w.pp ? ` · ${esc(w.past)} · ${esc(w.pp)}` : q.type === 'past' ? ` → <b>${esc(w.past)}</b>` : '';
+    const wcard = `<div class="wcard"><div class="grow"><b>${esc(w.en)}</b>${vf}${w.ipa ? ` <span class="ipa">${esc(w.ipa)}</span>` : ''}<div class="de">${esc(w.de)}</div>${w.ex ? `<div class="ex">${esc(w.ex)}</div>` : ''}${w.pos === 'phrase' && w.note ? `<div class="ex">${esc(w.note)}</div>` : ''}</div><button class="iconbtn sm" data-act="say" data-t="${esc(sayT)}" aria-label="Vorlesen">${icon('volume_up')}</button></div>`;
     sheet = `<div class="sheet ${ok ? 'ok' : 'no'}${fxc('ans', 'in')}" role="status" aria-live="polite"><div class="sheet-in">
       <div class="sheet-head">${art(ok ? 'check' : 'cross')}<strong>${esc(Q.praise)}</strong>${Q.gain ? `<span class="gain">+${Q.gain} XP${Q.mult > 1 ? ' · ' + fmtMult(Q.mult) : ''}</span>` : ''}</div>
       ${ok && Q.almost ? `<div>Ein kleiner Tippfehler. Richtig geschrieben: <b>${esc(q.answer)}</b></div>` : ''}
       ${!ok ? `<div>Richtig ist: <b>${esc(q.answer)}</b>${Q.again ? ' · kommt gleich nochmal' : ''}</div>` : ''}
       ${ok && Q.held ? `<div class="small">Das Wort sitzt, sobald du es selbst geschrieben hast.</div>` : ''}
+      ${q.type === 'forms' && !ok && Q.formsOk ? `<div class="small">${Q.formsOk.filter(Boolean).length} von 3 Formen richtig.</div>` : ''}
+      ${Q.vc && Q.vc.to !== Q.vc.from ? `<div class="vcline">${Q.vc.to > Q.vc.from ? `Verb-Karte <b>${starTxt(Q.vc.to)}</b>${Q.vc.to === 3 ? ' Gold!' : ''}` : `Verb-Karte ${starTxt(Q.vc.to)} · die üben wir noch.`}</div>` : ''}
       ${wcard}
       <button class="btn ${ok ? 'btn-good' : 'btn-bad'} btn-xl wide" data-act="next" id="nextBtn">Weiter</button>
     </div></div>`;
@@ -2934,7 +3208,7 @@ function viewQuiz() {
       <div class="qbar${hot ? ' hot' : ''}" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(prog * 100)}" aria-label="Fortschritt"><span style="width:${Math.max(4, prog * 100).toFixed(1)}%"></span></div>
       ${Q.mult > 1 ? `<span class="qboost" aria-label="XP-Booster ${fmtMult(Q.mult)}">${fmtMult(Q.mult)}</span>` : ''}<span class="combo${hot ? ' on' : ''}${fxc('combo', 'fx')}" aria-label="${Q.combo} richtig in Folge">${art(hot ? 'flame' : 'flameOff')}<b>${Q.combo}</b></span></header>
     <main class="qbody${fxc('q', 'enter')}" id="main" tabindex="-1">
-      ${extraTag}<h1 class="qlabel">${esc(q.label)}</h1>
+      ${extraTag}${verbTag}<h1 class="qlabel">${esc(q.label)}</h1>
       <div class="qask">${bit(mood, undefined, 'qbit' + (Q.answered ? fxc('ans', Q.lastOk ? 'hop' : 'no') : ''))}<div class="bubble">${ask}</div></div>
       ${answers}
     </main>
@@ -2955,6 +3229,11 @@ function viewResult() {
     body = `<div class="res-hero"><div class="lvl-badge"><small>Level</small><b>${R.levelUp.n}</b></div><h1 style="margin-top:14px">${esc(R.levelUp.name)}</h1>
       <p class="res-sub">Neues Level! Als Nächstes wartet „${esc(R.levelUp.next)}“.</p></div>
       <div class="xtras"><span class="coin">${art('coin')}+${R.levelCoins} Münzen</span></div>`;
+  } else if (step === 'cards') {
+    const ups = R.cards || [], gold = ups.filter(c => c.to === 3).length, total = drillWords().length;
+    const miles = (R.verbMiles || []).map(m => `<div class="notice good late">${art(m.all ? 'crown' : 'chest')}<div><b>${m.all ? 'Alle ' + total + ' Karten in Gold!' : m.at + ' Goldkarten!'}</b> ${m.skin ? 'Der Skin ' + esc(lookName(m.skin)) + ' gehört jetzt dir, dazu eine ' + CHEST[m.chest].t + '.' : 'Eine ' + CHEST[m.chest].t + (m.extra ? ' und eine ' + CHEST[m.extra].t : '') + ' für dich.'}</div></div>`).join('');
+    body = `<div class="res-hero">${bit('cheer', undefined, 'res-bit')}<h1>${gold ? (gold === 1 ? 'Neue Goldkarte!' : gold + ' neue Goldkarten!') : ups.length === 1 ? 'Karte aufgewertet!' : ups.length + ' Karten aufgewertet!'}</h1><p class="res-sub">${goldCount()} von ${total} Verb-Karten in Gold</p></div>
+      ${ups.length ? `<div class="vgrid res">${ups.map((c, i) => vcardHtml(c.id, c.to, i, false)).join('')}</div>` : ''}${miles}`;
   } else if (step === 'quests') {
     const k = R.quests.done.length;
     body = `<div class="res-hero">${bit('cheer', undefined, 'res-bit')}<h1>${R.quests.chest ? 'Alle Quests geschafft!' : k === 1 ? 'Quest geschafft!' : k + ' Quests geschafft!'}</h1></div>
@@ -3053,6 +3332,7 @@ function viewStarSheet(s) {
 }
 function viewSheet() {
   const s = S.sheet; if (s && s.type === 'share') return viewShareSheet(s);
+  if (s && s.type === 'verb') return viewVerbSheet(s);
   if (s && s.type === 'star') return viewStarSheet(s);
   if (!s || s.type !== 'badge') return '';
   const b = BADGES.find(x => x.id === s.id); if (!b) return '';
@@ -3263,8 +3543,8 @@ function render() {
   else if (v === 'result' && S.result) html = viewResult();
   else if (v === 'import' && S.imp) html = viewImport();
   else {
-    if (TABS.indexOf(v) < 0 || (v === 'advent' && !advStarted())) S.view = 'home';
-    const body = { home: viewHome, practice: viewPractice, vocab: viewVocab, awards: viewAwards, settings: viewSettings, shop: viewShop, advent: viewAdvent }[S.view]();
+    if (TABS.indexOf(v) < 0 || (v === 'advent' && !advStarted()) || (v === 'verbs' && !drillWords().length)) S.view = 'home';
+    const body = { home: viewHome, practice: viewPractice, vocab: viewVocab, awards: viewAwards, settings: viewSettings, shop: viewShop, advent: viewAdvent, verbs: viewVerbs }[S.view]();
     html = topbar() + `<main class="main${fxc('view', 'enter')}" id="main" tabindex="-1">${body}</main>` + navbar() + overlays();
   }
   app.innerHTML = html;
@@ -3349,7 +3629,7 @@ const ACT = {
   ans: t => answerMC(+t.dataset.i),
   next: () => nextQ(),
   'type-check': () => answerTyped(),
-  'type-skip': () => { const Q = S.quiz; if (!Q || Q.answered) return; Q.typed = ''; settle(false, false) },
+  'type-skip': () => { const Q = S.quiz; if (!Q || Q.answered) return; if (Q.list[Q.i].type === 'forms') { Q.typed = ['', '', '']; Q.formsOk = [false, false, false] } else Q.typed = ''; settle(false, false) },
   quit: () => { if (!S.quiz) return; if (S.quiz.right + S.quiz.wrong === 0) { S.quiz = null; go('home', 'down'); return } S.confirm = 'quit'; render() },
   'quit-no': () => { S.confirm = null; render(); const Q = S.quiz; if (Q && !Q.answered && writing(Q.list[Q.i].type)) focusType() },
   'quit-yes': () => { const Q = S.quiz; finish(!(Q && Q.answered && Q.i === Q.list.length - 1)) },
@@ -3417,6 +3697,9 @@ const ACT = {
       .then(how => { if (how === 'shared') toast('Geteilt! Öffnen unter „Neue Vokabeln hinzufügen“ → „Datei öffnen“.', 'check_circle'); else if (how === 'download') toast('Als Datei gespeichert. Schick sie deinen Freunden.', 'download') })
       .catch(() => toast('Teilen hat nicht geklappt.', 'info'));
   },
+  'verbs-go': () => { if (drillWords().length) go('verbs', 'push') },
+  'verbs-hunt': () => startRound([], 'verbs', 10, { extras: false }),
+  'verb-card': t => { S.sheet = { type: 'verb', id: t.dataset.id }; render(); const b = document.getElementById('sheetOk'); if (b) b.focus({ preventScroll: true }) },
   'adv-go': () => { if (advStarted()) go('advent', 'push') },
   'adv-door': t => {
     const n = +t.dataset.n;
@@ -3546,6 +3829,7 @@ const CH = {
 /* Text fields write into state while typing, so a re-render keeps what was typed. */
 const IN = {
   search: t => { S.search = t.value; const el = document.getElementById('vlist'); if (el) el.innerHTML = vocabList() },
+  ftyping: t => { const Q = S.quiz; if (!Q || Q.answered) return; if (!Array.isArray(Q.typed)) Q.typed = ['', '', '']; Q.typed[+t.dataset.k] = t.value; if (Q.typeErr) { Q.typeErr = ''; const e = app.querySelector('.typebox .err'); if (e) e.remove() } },
   typing: t => { const Q = S.quiz; if (Q && !Q.answered) Q.typed = t.value; if (Q && Q.typeErr) { S.quiz.typeErr = ''; const e = app.querySelector('.typebox .err'); if (e) e.remove() } },
   'ob-name': t => { S.prog.name = t.value },
   name: t => { S.prog.name = t.value.slice(0, 24) },
@@ -3565,6 +3849,7 @@ document.addEventListener('keydown', e => {
   if (S.view !== 'quiz' || !S.quiz || S.confirm) return;
   const Q = S.quiz, q = Q.list[Q.i];
   if (Q.answered) { if (e.key === 'Enter') { e.preventDefault(); nextQ() } return }
+  if (q.type === 'forms') { if (e.key === 'Enter' && e.target && /^f[0-2]$/.test(e.target.id)) { e.preventDefault(); const k = +e.target.id[1], nx = document.getElementById('f' + (k + 1)); if (nx) nx.focus(); else answerForms() } return }
   if (writing(q.type)) { if (e.key === 'Enter' && e.target && e.target.id === 'typeIn') { e.preventDefault(); answerTyped() } return }
   const n = parseInt(e.key, 10);
   if (n >= 1 && n <= q.options.length) { e.preventDefault(); answerMC(n - 1) }
@@ -3663,6 +3948,7 @@ try {
    on, to everyone, also to those who read the line of 2.7 in November (hence a mark of its own). It tells of Bit and
    the skins and keeps the calendar a secret. */
 const NEWS = ['frost26', 'Neu: Bit hat einen neuen Look! Im Shop warten die Frostnacht-Legenden.'];
+const NEWS_VERB = ['verbs1', 'Neu: die Verb-Jagd! Sammle alle unregelmäßigen Verben als Goldkarten.'];      // said once (mark in prog.newsVerb), when the verbs have their forms
 const NEWS_UP = ['stars1', 'Neu im Shop: Werte deine Skins auf! Mit Goldglanz, Funkeln und Strahlenkranz.'];      // said once too, at a start that has nothing more important to say (mark in prog.newsUp)
 function settleUp(quiet) {
   if (!S.prog.onboarded) return;
@@ -3677,10 +3963,11 @@ function settleUp(quiet) {
   // The shop grows with updates. shopSeen is the number of skins the player has been told about (version 2.0 had 6).
   const newSkins = p.v2 ? shopOutfits().length - (p.shopSeen || 6) : 0; p.shopSeen = shopOutfits().length;
   const news = p.v2 && winterOn() && p.news !== NEWS[0] ? NEWS[1] : ''; if (winterOn()) p.news = NEWS[0];
-  const upNews = !quiet && p.v2 && !owed.length && !news && p.newsUp !== NEWS_UP[0]; if (upNews) p.newsUp = NEWS_UP[0];
+  const verbNews = !quiet && p.v2 && !owed.length && !news && drillOn() && p.newsVerb !== NEWS_VERB[0]; if (verbNews) p.newsVerb = NEWS_VERB[0];
+  const upNews = !quiet && p.v2 && !owed.length && !news && !verbNews && p.newsUp !== NEWS_UP[0]; if (upNews) p.newsUp = NEWS_UP[0];
   persist(); updateBadge();
   if (quiet || !S.prog.v2) return;
-  const msg = owed.length ? 'Aus deinem Adventskalender: Der Skin ' + lookName(owed[0]) + ' wartet im Shop.' : news ? news + (lvCoins ? ' Du bist jetzt Level ' + lv.n + '!' : '') : upNews ? NEWS_UP[1] : newSkins > 0 ? newSkins + ' neue Skins im Shop! Schau unter Erfolge.' : lvCoins ? 'Level ' + lv.n + ': ' + lv.name + '! ' + lvCoins + ' Münzen.' : fresh.length ? (fresh.length === 1 ? 'Neues Abzeichen: ' + fresh[0].t : fresh.length + ' neue Abzeichen! Schau unter Erfolge.')
+  const msg = owed.length ? 'Aus deinem Adventskalender: Der Skin ' + lookName(owed[0]) + ' wartet im Shop.' : news ? news + (lvCoins ? ' Du bist jetzt Level ' + lv.n + '!' : '') : verbNews ? NEWS_VERB[1] : upNews ? NEWS_UP[1] : newSkins > 0 ? newSkins + ' neue Skins im Shop! Schau unter Erfolge.' : lvCoins ? 'Level ' + lv.n + ': ' + lv.name + '! ' + lvCoins + ' Münzen.' : fresh.length ? (fresh.length === 1 ? 'Neues Abzeichen: ' + fresh[0].t : fresh.length + ' neue Abzeichen! Schau unter Erfolge.')
     : q.done.length ? 'Quest geschafft: Eine Truhe wartet auf dich!' : paid ? 'Tagesziel geschafft: 10 Münzen!' : '';
   if (msg) setTimeout(() => { toast(msg, 'emoji_events'); SFX.badge(); softRender() }, 900); else targetReminder();
 }
