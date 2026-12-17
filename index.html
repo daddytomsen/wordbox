@@ -396,6 +396,7 @@ button.vc:active{transform:translateY(3px);box-shadow:none}
 .target.done{border-color:var(--good)}
 .target.done .bar > span{background:var(--good)}
 .target.done h3 .ms{color:var(--good)}
+.target.event{border-width:3px;border-color:var(--gold-deep);background:var(--gold-soft)}
 .target-form h3{font-size:18px}
 /* home: learning path */
 .unit-path{display:flex;flex-direction:column;gap:6px}
@@ -820,7 +821,7 @@ details.unit summary small{color:var(--ink-3);font-size:13px}
 const app = document.getElementById('app');
 const toastEl = document.getElementById('toast');
 const DAY = 864e5;
-const APP_VERSION = '2.11';      // must match CACHE in sw.js; tools/check.sh compares both
+const APP_VERSION = '2.12';      // must match CACHE in sw.js; tools/check.sh compares both
 /* Waiting days per box (index = box). 'fast' is the family's physical card box: one box per day,
    so a word answered right every day goes new -> 2 -> 3 -> 4 -> 5 in four days. 'long' spaces further apart.
    Waiting is counted in calendar days: a word answered in the evening is due again the next morning. */
@@ -840,7 +841,7 @@ const store = {
 function freshProg() {
   return { v: 1, econ: 2, name: '', goal: 150, sound: true, speak: true, haptics: true, motion: true, theme: 'auto', xp: 0, days: {}, streak: 0, best: 0, last: '',
     rounds: 0, perfect: 0, typedRight: 0, pastRight: 0, extraRight: 0, bestCombo: 0, photos: 0, goalDays: 0, goalDay: '', earlyRounds: 0, weekendRounds: 0, speedRounds: 0, modesUsed: {}, mastered: {},
-    coins: 0, coinsEarned: 0, freezes: 0, freezeUsed: 0, frozen: {}, roundDays: {}, since2: '', outfit: '', outfits: {}, stars: {}, today: null, quests: null, questsDone: 0, chests: 0, targetsDone: 0,
+    coins: 0, coinsEarned: 0, freezes: 0, freezeUsed: 0, frozen: {}, roundDays: {}, since2: '', outfit: '', outfits: {}, stars: {}, events: {}, today: null, quests: null, questsDone: 0, chests: 0, targetsDone: 0,
     badges: {}, w: {}, sel: null, mode: 'mix', len: 10, tempo: 'fast', onboarded: false, v2: false, removedLists: [], targets: [], lvl: 0, shopSeen: 0,
     inv: [], boost: null, dayChest: '', news: '', newsUp: '', chestsWon: 0, chestsOpened: 0, chestUps: 0, advent: null, verbs: {}, verbMiles: [], newsVerb: '', updatedAt: 0 };
 }
@@ -851,7 +852,7 @@ function migrateProg(p) {
   if (!p || typeof p !== 'object' || Array.isArray(p)) return {};
   // A damaged save or backup must not stop the app: a field of the wrong kind is dropped, the default takes its place.
   const obj = v => !!v && typeof v === 'object' && !Array.isArray(v), num = v => typeof v === 'number' && isFinite(v);
-  for (const k of ['days', 'badges', 'w', 'modesUsed', 'mastered', 'outfits', 'stars', 'frozen', 'roundDays']) if (k in p && !obj(p[k])) delete p[k];
+  for (const k of ['days', 'badges', 'w', 'modesUsed', 'mastered', 'outfits', 'stars', 'events', 'frozen', 'roundDays']) if (k in p && !obj(p[k])) delete p[k];
   for (const k of ['targets', 'removedLists']) if (k in p && !Array.isArray(p[k])) delete p[k];
   for (const k of ['today', 'quests']) if (k in p && p[k] !== null && !obj(p[k])) delete p[k];
   if ('sel' in p && p.sel !== null && !Array.isArray(p.sel)) delete p.sel;
@@ -2924,7 +2925,8 @@ function targetCard(t) {
   else if (i.state === 'late') msg = 'Der Termin war ' + when + '. Es fehlen noch ' + i.open.length + ' Wörter.';
   else if (i.state === 'last') msg = 'Heute ist es so weit! Noch ' + i.open.length + ' Wörter.';
   else msg = (i.state === 'behind' ? 'Du liegst zurück. ' : 'Im Plan. ') + 'Noch ' + i.left + (i.left === 1 ? ' Tag' : ' Tage') + ' · ' + (i.todayDue ? 'heute dran: ' + i.todayDue + (i.todayDue === 1 ? ' Wort' : ' Wörter') : 'für heute geschafft!');
-  return `<section class="card target ${i.state}" aria-label="Lernziel">
+  return `<section class="card target ${i.state}${t.event ? ' event' : ''}" aria-label="${t.event ? 'Sonderlektion' : 'Lernziel'}">
+    ${t.event ? `<span class="pill pill-gold" style="margin-bottom:8px">${icon('star', 'fill')}Sonderlektion</span>` : ''}
     <div class="row between"><h3>${icon('flag', 'fill')} ${esc(t.title)}</h3><span class="small muted">bis ${esc(when)}</span></div>
     <p><b>${i.done} von ${i.total}</b> geübt. ${esc(msg)}</p>
     <div class="bar"><span style="width:${(i.pct * 100).toFixed(1)}%"></span></div>
@@ -3877,6 +3879,25 @@ function listToUnit(L, data) {
   return { id: L.id, title, pages, rev: +L.rev || 1, source: 'server', createdAt: todayKey(), words };
 }
 let syncing = false, lastSync = 0;
+/* Special lessons (since 2.12, wish of the family): a lesson in lists/index.json can carry events,
+   { id, title, due: 'YYYY-MM-DD', pages: ['232', '233'] }: words that have to sit by a day, a class test for instance.
+   The app then sets up the learning target by itself, so nobody has to do it on the phone. Once per event
+   (prog.events { id: day }): a target the child removed does not come back, and an event whose day has passed is
+   not set up any more. pages missing = the whole lesson. Gives the targets it made. */
+function applyEvents(lists) {
+  const p = S.prog, made = []; p.events = p.events || {};
+  for (const L of lists || []) for (const E of (L && Array.isArray(L.events) ? L.events : [])) {
+    if (!E || typeof E.id !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(E.due || '') || p.events[E.id] || E.due < todayKey()) continue;
+    const u = S.units.find(x => x.id === L.id); if (!u) continue;
+    const pages = Array.isArray(E.pages) ? E.pages.map(String) : null, ids = (u.words || []).filter(w => !pages || pages.indexOf(String(w.page || '')) >= 0).map(w => w.id);
+    if (!ids.length) continue;
+    const base = {}, baseT = {}; for (const id of ids) { base[id] = ws(id) ? ws(id).r : 0; baseT[id] = writtenCount(id) }
+    const t = { id: 'e-' + E.id, event: E.id, title: String(E.title || 'Sonderlektion').slice(0, 30), due: E.due, ids, base, baseT, need: 2, write: 1, created: todayKey(), done: '' };
+    targets().push(t); p.events[E.id] = todayKey(); made.push(t);
+  }
+  if (made.length) persist();
+  return made;
+}
 async function syncLists() {
   if (syncing || !/^https?:$/.test(location.protocol)) return;
   syncing = true; lastSync = Date.now();
@@ -3905,10 +3926,13 @@ async function syncLists() {
       }
       else { unit.order = Math.max(0, ...S.units.map(u => u.order || 0)) + 1; S.units.push(unit); added.push(unit) }
     }
+    if (added.length || updated.length) saveUnits();
+    const events = applyEvents(lists);
+    if (events.length) { updateBadge(); softRender(); toast('Sonderlektion: ' + events[0].title + ' · ' + events[0].ids.length + ' Wörter bis ' + dueLabel(events[0].due), 'flag') }
     if (!added.length && !updated.length) return;
-    saveUnits();
     if (added.length) { S.prog.sel = added.reduce((a, u) => a.concat(u.words.map(w => w.id)), []); persist() }
     updateBadge(); softRender();
+    if (events.length) return;      // the special lesson has said what is new
     if (added.length) toast(added.length === 1 ? 'Neue Lektion: ' + added[0].title : added.length + ' neue Lektionen geladen', 'library_add');
     else toast(updated.map(u => u.title).join(', ') + ' wurde aktualisiert.', 'autorenew');
   } catch (e) {

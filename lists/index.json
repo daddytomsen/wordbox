@@ -22,7 +22,18 @@
       "id": "theme3-london",
       "title": "Theme 3: London",
       "file": "theme3-london.json",
-      "rev": 1
+      "rev": 1,
+      "events": [
+        {
+          "id": "t3-s232-233",
+          "title": "London, S. 232–233",
+          "due": "2026-12-21",
+          "pages": [
+            "232",
+            "233"
+          ]
+        }
+      ]
     }
   ]
 }

@@ -993,6 +993,21 @@ const imp = A => { A.ACT['imp-open'](); const h = A.els.app.innerHTML; A.ACT['im
   const O2 = load({ clock: { t: dec(2, 18) }, storage: O.mem }); O2.timers.slice().forEach(f => f()); ok(/Werte deine Skins auf/.test(O2.els.toast.innerHTML), 'and of the upgrades at the next start');
   console.log('T 2.10 upgrades: all skins', skins, 'coins, all upgrades', sink, 'coins');
 }
+// ---- 2.12: a special lesson from the server sets up its learning target by itself ----
+{
+  const t0 = new Date(2026, 11, 17, 16).getTime(), A = fresh({ t: t0 }, { lvl: 1 });
+  const u = A.S.units[0], page = String(u.words[0].page), n = u.words.filter(w => String(w.page) === page).length;
+  const idx = [{ id: u.id, events: [{ id: 'ev1', title: 'Probe', due: '2026-12-21', pages: [page] }, { id: 'alt', title: 'Vorbei', due: '2026-12-01' }, { id: 'kaputt', due: 'bald' }] }, { id: 'gibt-es-nicht', events: [{ id: 'x', due: '2026-12-21' }] }];
+  const made = A.applyEvents(idx), T = A.S.prog.targets;
+  ok(made.length === 1 && T.length === 1 && T[0].event === 'ev1' && T[0].ids.length === n && n > 0 && T[0].due === '2026-12-21' && T[0].write === 1 && T[0].need === 2, 'one target for the words of the page: ' + n);
+  ok(A.S.prog.events.ev1 && !A.S.prog.events.alt, 'an event whose day has passed is not set up');
+  ok(A.applyEvents(idx).length === 0 && A.S.prog.targets.length === 1, 'not a second time');
+  A.S.view = 'home'; A.render(); ok(/Sonderlektion/.test(A.els.app.innerHTML) && /Probe/.test(A.els.app.innerHTML), 'the start page shows it as a special lesson');
+  ok(A.smartPlan().ids.every(id => T[0].ids.indexOf(id) >= 0), '„Weiter lernen“ takes its words first');
+  A.S.prog.targets = []; ok(A.applyEvents(idx).length === 0, 'removed by the child: it does not come back');
+  const B = load({ clock: { t: t0 }, storage: A.mem }); ok(B.S.prog.events.ev1, 'the mark survives saving');
+  const real = require('../../lists/index.json').lists.filter(L => L.events); ok(real.every(L => L.events.every(E => /^\d{4}-\d{2}-\d{2}$/.test(E.due) && typeof E.id === 'string')), 'events in lists/index.json are well formed');
+}
 // ---- 90 days of play with a fixed dice: the books always balance ----
 {
   let seed = 20261118; const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff };
