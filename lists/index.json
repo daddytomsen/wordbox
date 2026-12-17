@@ -17,6 +17,12 @@
       "title": "Irregular verbs",
       "file": "irregular-verbs.json",
       "rev": 2
+    },
+    {
+      "id": "theme3-london",
+      "title": "Theme 3: London",
+      "file": "theme3-london.json",
+      "rev": 1
     }
   ]
 }
